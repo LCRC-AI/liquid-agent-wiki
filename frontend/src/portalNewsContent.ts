@@ -1,4 +1,93 @@
-export const portalNews = [
+export type PortalNewsItem = {
+  slug: string;
+  title: string;
+  summary: string;
+  subtitle: string;
+  date: string;
+  dateLabel: string;
+  illustration?: string;
+  introduction: string[];
+  sections: { heading: string; paragraphs: string[] }[];
+  resources?: { label: string; href: string }[];
+};
+
+export const portalNews: PortalNewsItem[] = [
+  {
+    slug: "introducing-liquid-agent-v0-2",
+    title: "LIQUID-Agent V0.2: Research that carries forward",
+    summary: "Research that carries forward: lasting memory, local behavior learning, broader analysis and clearer ways to explore the evidence.",
+    subtitle: "More continuity. More ways to follow the evidence.",
+    date: "2026-10-29",
+    dateLabel: "29 October 2026",
+    illustration: "./assets/portal/news/v02-test-tube-rack.png",
+    introduction: [
+      "Good research rarely fits into a single conversation. A question becomes a plan; a result raises another question. Along the way, there are choices worth remembering, corrections worth learning from and evidence that deserves a closer look.",
+      "Today, we’re introducing LIQUID-Agent V0.2. This release brings longer-lasting research context, local behavior learning and a broader set of liquid-biopsy analyses into the same workspace. It also makes everyday work more fluid, from choosing a model to questioning a figure and saving a publication image. The purpose stays the same: help researchers follow the molecular signals of cancer with their evidence in view.",
+    ],
+    sections: [
+      {
+        heading: "Pick up where your research left off",
+        paragraphs: [
+          "V0.2 gives continuity a larger role in the research process. Task memory keeps decisions, corrections, progress and references to completed results available when a conversation is reopened. Local checkpoints help recover relevant older context when a project grows beyond a model’s immediate conversation window. Related tasks can contribute separate handoffs to a new synthesis conversation, so findings can be considered together without losing their origins.",
+          "Long-term user memory keeps relevant preferences across conversations, such as how you like a report structured or which limitations you want highlighted first. You can update those preferences or ask the agent to forget them in ordinary conversation. Your latest instructions take precedence, keeping remembered context in service of the work you are doing now.",
+        ],
+      },
+      {
+        heading: "Let useful experience carry forward, too",
+        paragraphs: [
+          "Local behavior learning adds a different kind of continuity. Supported corrections and task outcomes can become conditional advisory checks for later work. If a correction establishes that a cohort contains repeated measurements, a relevant future plan can be reminded to check patient-level dependence. The reminder keeps its context instead of becoming a rule applied to every dataset.",
+          "This happens through the existing conversation, without another panel to manage. You can inspect, pause, forget or clear local experience. A contribution package can be prepared locally for voluntary feedback, with sharing always left to you. Experience informs relevant suggestions while you remain in charge of analysis plans, permissions and scientific decisions.",
+        ],
+      },
+      {
+        heading: "Follow more kinds of liquid-biopsy evidence",
+        paragraphs: [
+          "The analysis workspace now reaches further across the measurements used in liquid-biopsy research. Alongside established cfDNA, cfRNA and processed signal workflows, V0.2 brings LC–MS quality control and feature extraction from centroid mzML, feature-level protein comparisons, cfRNA target-sequence evidence and molecular representations. Fragment-length decomposition adds another way to reveal the structure of an observed cfDNA distribution.",
+          "Each route starts with what was actually measured. The workspace checks the assay, value scale, references and sample design before making a runnable plan, keeping biological samples, technical injections and declared patient pairing distinct. Following a review by liquid biopsy experts, we clarified how the agent selects assay workflows, assesses the origin of plasma variants and interprets digital PCR when sample input is low. Figures, numerical tables, reports and provenance stay together so a researcher can examine what an operation produced and decide what comes next.",
+        ],
+      },
+      {
+        heading: "Connect molecular views with a clearer study design",
+        paragraphs: [
+          "A liquid-biopsy study can tell its story through more than one molecular view. V0.2 helps you explore those relationships with MOFA factors and loadings, then apply the frozen training model to the same study’s predeclared held-out subjects. DIABLO brings supervised integration to paired, complete-view data, with training-time tuning and a choice of voting strategies.",
+          "The result is a clearer path from individual measurements to a combined view of the study. Explore shared patterns, inspect the features behind them and see how class decisions behave on held-out material. Training and evaluation stay distinct, with the figures and tables ready for a closer look.",
+        ],
+      },
+      {
+        heading: "Go further with the measurements you have",
+        paragraphs: [
+          "There are more ways to pursue the next question, too: cfRNA peak workflows, raw-droplet review and quantification, SNV background modeling, fragment-origin ranking, tumour-fraction research and patient-matched CNA monitoring. The workspace helps connect each question to the inputs and reference resources it needs.",
+          "These workflows use the same familiar inspection, configuration and run controls. Review peaks and counts, inspect droplet assignments, explore background evidence or compare fragment-derived signals, then bring the resulting tables and figures back into the conversation. References and sample relationships remain attached to the work as your question develops.",
+        ],
+      },
+      {
+        heading: "Stay with the result, then look closer",
+        paragraphs: [
+          "Results remain part of the conversation. Select a mapped figure region to ask about the exact marks it contains, or bring up to four images into one question. Screenshots and image exports from interactive Plotly figures use the same image-discussion flow, making it easier to compare a broad view with a detail. Verified source mappings connect exact numerical selections to the underlying results.",
+          "A shared scientific plotting style brings cleaner typography, restrained colors, more readable labels and clearer missing-value displays across the supported figure families. Export an existing figure as PNG, SVG or PDF, choose 300, 600 or 900 DPI, and save it through the browser’s save flow. The original size and typography are retained by default; publication exports preserve earlier results and do not rerun the science. Saved coordinates also support carefully scoped redraws of historical PCA and feature-profile figures.",
+        ],
+      },
+      {
+        heading: "Choose your model, keep your task",
+        paragraphs: [
+          "GPT-6.1 Terra is now the default, alongside the retained GPT-6.1 Sol and GPT-6 choices. Gemini Pro, Flash and Flash-Lite provide additional cloud options, while the expanded local-model library offers compatible choices across different hardware budgets. Named API keys and one default key per provider make switching models less repetitive; the local library keeps installation, selection and hardware checks in their familiar place.",
+          "Changing GPT, Gemini or a local profile continues the same scientific task. Instructions, attachments, plans and references to completed results carry forward with the conversation. You choose the model and remain in control of what is shared, so trying a different way to reason does not mean starting your research again.",
+        ],
+      },
+      {
+        heading: "The details that make a research day easier",
+        paragraphs: [
+          "This release also improves result downloads, image controls, readable tables, key-management dialogs and small layout details throughout the workbench. Task-owned files and local state stay separate from original datasets, while optional learning work yields to the foreground research task. You can stop work, revisit earlier results and continue without treating a completed analysis as something to repeat.",
+          "The Docs bring these capabilities together with English and Simplified Chinese guides, a visual capability gallery and a bibliography with bilingual paper summaries. The portal stays concise; the detail is there when you need it. We’re excited to see the questions researchers bring to V0.2, and to keep improving the workspace through the experience of using it.",
+        ],
+      },
+    ],
+    resources: [
+      { label: "Explore the workspace", href: "#/explore" },
+      { label: "What’s included", href: "./docs/en/reference/capability-status/" },
+      { label: "Read the guides", href: "./docs/en/" },
+    ],
+  },
   {
     slug: "introducing-liquid-agent",
     title: "Introducing LIQUID-Agent",
@@ -42,6 +131,14 @@ export const portalNews = [
     ],
   },
 ];
+
+export function getSortedPortalNews(): PortalNewsItem[] {
+  return [...portalNews].sort((left, right) => right.date.localeCompare(left.date) || left.slug.localeCompare(right.slug));
+}
+
+export function getLatestPortalNews(limit = 3): PortalNewsItem[] {
+  return getSortedPortalNews().slice(0, Math.min(3, Math.max(0, Math.floor(limit))));
+}
 
 export function findPortalNews(route: string) {
   return portalNews.find(item => route === `#/news/${item.slug}`);

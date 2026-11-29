@@ -1,6 +1,6 @@
 /* Preserve the portal's dark palette, sharp corners and IBM Plex typography.
    News: variance 7, motion 2 (interaction feedback only), density 2.
-   The two-of-five grid span keeps desktop cards just below 40% width. */
+   Latest news is capped at three cards; fewer items fill the available row. */
 .liquid-news {
   padding: 44px var(--liquid-gutter) 0;
 }
@@ -20,12 +20,13 @@
 
 .liquid-news-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
+.liquid-news-grid[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.liquid-news-grid[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
 
 .liquid-news-card {
-  grid-column: span 2;
   position: relative;
   isolation: isolate;
   min-width: 0;
@@ -45,9 +46,32 @@
   font-size: clamp(24px, 2vw, 30px);
   font-weight: 400;
   line-height: 1.35;
+  min-block-size: 2.7em;
   letter-spacing: -.035em;
   text-wrap: balance;
 }
+
+.liquid-news-card-date {
+  display: block;
+  margin-top: 12px;
+  color: var(--liquid-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.liquid-news-more {
+  grid-column: 1 / -1;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--liquid-accent);
+  color: var(--liquid-accent) !important;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.liquid-news-more:hover { color: var(--liquid-text) !important; }
 
 .liquid-portal .liquid-news-card p {
   position: relative;
@@ -99,11 +123,37 @@
 .liquid-news-read > span { transition: transform 180ms ease; }
 .liquid-news-card:hover .liquid-news-read > span { transform: translate(2px, -2px); }
 
-.liquid-news-article {
+.liquid-news-article,
+.liquid-news-archive {
   width: min(840px, calc(100% - 2 * var(--liquid-gutter)));
   margin: 0 auto;
   padding: 48px 0 88px;
 }
+
+.liquid-news-archive-header { margin: 40px 0; }
+.liquid-news-archive h1 {
+  margin: 0;
+  font-size: clamp(38px, 4.6vw, 64px);
+  font-weight: 300;
+  line-height: 1.24;
+  letter-spacing: -.04em;
+}
+.liquid-news-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--liquid-line); }
+.liquid-news-list li { margin: 0; }
+.liquid-news-list a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: baseline;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--liquid-line);
+  font-size: 24px;
+  line-height: 1.45;
+  letter-spacing: -.025em;
+}
+.liquid-news-list a:hover > span { color: var(--liquid-accent); }
+.liquid-news-list time { color: var(--liquid-muted); font-size: 14px; letter-spacing: normal; white-space: nowrap; }
+.liquid-news-list .liquid-wordmark { font-size: 1em; }
 
 .liquid-news-article > article {
   position: relative;
@@ -160,7 +210,7 @@
   margin-top: 30px;
 }
 
-.liquid-news-article-links { display: flex; align-items: center; }
+.liquid-news-article-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
 .liquid-portal .liquid-news-article-links .liquid-text-link { margin-top: 0; }
 .liquid-news-article-illustration {
   position: absolute;
@@ -183,19 +233,22 @@
 
 @media (min-width: 768px) and (max-width: 1023px) {
   .liquid-news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .liquid-news-card { grid-column: span 1; }
 }
 
 @media (max-width: 767px) {
   .liquid-news { padding-top: 30px; }
   .liquid-news + .liquid-home-statement { padding-top: 48px; }
-  .liquid-news-grid { grid-template-columns: minmax(0, 1fr); }
-  .liquid-news-card { grid-column: span 1; min-height: 324px; padding: 24px 24px 144px; }
+  .liquid-news-grid,
+  .liquid-news-grid[data-count="2"],
+  .liquid-news-grid[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
+  .liquid-news-card { min-height: 324px; padding: 24px 24px 144px; }
   .liquid-news-card h3 { font-size: 25px; }
   .liquid-portal .liquid-news-card p { font-size: 15px; }
   .liquid-news-illustration { width: 46%; max-width: 180px; bottom: 40px; }
   .liquid-news-read { left: 24px; bottom: 23px; }
-  .liquid-news-article { padding: 26px 0 60px; }
+  .liquid-news-article, .liquid-news-archive { padding: 26px 0 60px; }
+  .liquid-news-archive-header { margin: 28px 0 34px; }
+  .liquid-news-list a { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 22px 0; font-size: 22px; }
   .liquid-news-article-header { margin: 28px 0 34px; }
   .liquid-news-article h1 { font-size: 38px; }
   .liquid-portal .liquid-news-subtitle { margin-top: 20px; font-size: 18px; }

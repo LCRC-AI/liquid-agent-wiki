@@ -102,9 +102,17 @@ export function PortalCapabilities() {
         ))}
       </div>
 
-      <a className="liquid-capabilities-docs" href={`${docs}getting-started/workspace-walkthrough/`}>
-        {t("Read the research workflow")}
-      </a>
+      <div className="liquid-capabilities-links">
+        <a className="liquid-capabilities-docs" href={`${docs}getting-started/workspace-walkthrough/`}>
+          {t("Read the research workflow")}
+        </a>
+        <a className="liquid-capabilities-docs" href={`${docs}reference/capability-status/`}>
+          {t("Capability status")}
+        </a>
+        <a className="liquid-capabilities-docs" href={`${docs}reference/bibliography/`}>
+          {t("Research references")}
+        </a>
+      </div>
     </main>
   );
 }

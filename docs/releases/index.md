@@ -4,28 +4,18 @@
 
 # History Versions
 
-LIQUID-Agent's early-access releases are reviewed snapshots of the liquid-biopsy
-research workspace. Development can advance beyond the public release; a
-development feature is not automatically available in an installed release.
+Technical version records list functional additions, changes and supported scientific scope. Each decimal version has its own page. For the current operational requirements, follow the linked guides; historical pages retain the defaults and scope of their edition.
 
 ## Versions
 
-| Version | Release summary |
+| Version | Technical summary |
 | --- | --- |
+| [V0.2](v0.2.md) | Additional research methods and multi-view analysis; task/user memory, local behavior learning, figure styling and publication export; GPT-6.1 Terra default and continuing model selection. |
+| [V0.2-261110](v0.2.md#v02-261110) | 10 November 2026. Updated how research skills identify assay inputs, assess the origin of plasma variants and explain digital PCR uncertainty. |
+| [V0.2-261128](v0.2.md#v02-261128) | 28 November 2026. Added GPT-6.2, OpenAI Healthcare configurations, three Gemini 4 models and eight downloadable local model choices. Improved task restoration, figure export and research analysis checks. |
 | [V0.1](v0.1.md) | First early-access testing release: the local research workspace, established liquid-biopsy workflows and reviewed model-management updates. It excludes the 3 October 2026 scientific expansion. |
 
-## How this archive is organized
-
-Each release receives its own decimal version label and page: **V0.1**, then
-**V0.2**, and so on. The **History Versions** navigation uses those same labels; each version page
-brings its summary and Capability Atlas together. Only releases that have actually been made
-available are added; the sequence above is an archive convention, not a promise
-of a future release or its contents.
-
-Read the relevant version summary before following capability examples. The
-[V0.1 Capability Atlas](v0.1.md#capability-atlas) provides an illustrated
-view of the workspace; its version and scope notices identify which edition it
-describes.
+The [current capability gallery](../getting-started/capability-atlas.md) illustrates the workspace. The [V0.1 Capability Atlas](v0.1.md#capability-atlas) remains attached to the V0.1 history; screenshots retain their captured interface labels and scientific context.
 
 <!-- BEGIN CHINESE TRANSLATION -->
 
@@ -34,20 +24,15 @@ describes.
 
 # 历史版本
 
-LIQUID-Agent 的早鸟测试版本是经过审查的液体活检科研工作区快照。开发进度可能
-领先于公开发布版本；开发版出现的功能不会自动包含在用户安装的发布版中。
+技术版本记录列出功能新增、变化及支持的科学范围，每个小数版本有独立页面。当前操作要求请查阅链接指南；历史页保留对应版本的默认值与范围。
 
 ## 版本目录
 
-| 版本 | 版本概要 |
+| 版本 | 技术概要 |
 | --- | --- |
-| [V0.1](v0.1.md) | 首个早鸟测试发布版本：本地科研工作区、既有液体活检流程及经过审查的模型管理更新。不包含 2026 年 10 月 3 日的科学能力大升级。 |
+| [V0.2](v0.2.md) | 扩展研究方法与多视图分析；任务/用户记忆、本地行为学习、图表样式及发表导出；GPT-6.1 Terra 默认值与可接续的模型选择。 |
+| [V0.2-261110](v0.2.md#v02-261110) | 2026 年 11 月 10 日。更新科研 skills 对检测数据类型的识别、血浆变异来源的判读及数字 PCR 不确定性的解释。 |
+| [V0.2-261128](v0.2.md#v02-261128) | 2026 年 11 月 28 日。新增 GPT-6.2、OpenAI Healthcare 配置、三款 Gemini 4 模型和八个本地模型下载项，并改进任务恢复、图表导出与科研分析检查。 |
+| [V0.1](v0.1.md) | 首个早鸟测试版本：本地科研工作区、既有液体活检流程及经过审查的模型管理更新。不包含 2026 年 10 月 3 日科学能力大升级。 |
 
-## 归档规则
-
-每个版本使用独立的小数点版本编号和页面，例如 **V0.1**，后续依次为 **V0.2**
-等。**历史版本**导航沿用同一编号，每个版本页面集中展示总结与功能画廊。只有实际提供的版本才会加入
-目录；上述序列仅说明归档规则，不代表已经承诺后续版本或其内容。
-
-使用功能示例前，请先核对对应版本的总结。[V0.1 能力图谱（Capability Atlas）](v0.1.md#capability-atlas)
-以实操画面介绍工作区；其版本与范围说明标明了所展示的版本。
+[当前功能图库](../getting-started/capability-atlas.md)展示工作区。[V0.1 功能画廊](v0.1.md#capability-atlas)仍属于 V0.1 历史；截图保留拍摄时的界面标签与科学上下文。
