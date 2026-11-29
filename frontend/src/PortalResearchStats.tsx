@@ -1,14 +1,16 @@
 import { useEffect, useRef } from "react";
 import { portalText as t } from "./portalText";
+import references from "./generated/researchReferences.json";
 import "./portal-research-stats.css";
 
 // Catalogue counts, not a claim that every method is an installed executable.
-// References use a conservative lower bound across the maintained evidence.
-const researchMetrics = [
+// The reference count is generated from the maintained bilingual bibliography.
+// Existing workflow/skill/method counts retain their original catalogue scope.
+const researchMetrics: { value: number; label: string; suffix?: string }[] = [
   { value: 15, label: "Assay & data workflows" },
-  { value: 34, label: "Research skills" },
-  { value: 48, label: "Catalogued methods & tools" },
-  { value: 53, suffix: "+", label: "Research references" },
+  { value: 44, label: "Research skills" },
+  { value: 62, label: "Catalogued methods & tools" },
+  { value: references.publicationCount, label: "Research references", suffix: "+" },
 ];
 
 export function PortalResearchStats() {

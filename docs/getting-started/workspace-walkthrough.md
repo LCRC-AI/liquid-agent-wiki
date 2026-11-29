@@ -171,10 +171,16 @@ Images and answers remain in their conversation after reload. **Trash** moves a 
 The isolated image conversation in Trash, with its Restore action.
 For **Stop**, **Guide**, missing-disk handling and service-restart recovery, consult [runtime controls](../guides/images-and-result-actions.md#ongoing-tasks-and-refresh).
 
-Use [scenario prompts](natural-language-examples.md) to adapt this workflow to a different question. This study is an example; assess suitability for your own assay and research question.
+Use [scenario prompts](natural-language-examples.md) for adaptations, [small synthetic assay tutorials](tested-workflows.md) for inexpensive practice, and the evidence record for exactly what was checked. Do not treat this one study as validation of every assay or every user scenario.
 
 
 
+
+## What this recorded study establishes
+
+This walkthrough records the stated GSE174302 interaction and outputs. Its two measurement definitions share the same cohort; agreement is not independent validation. Its screenshots and numerical counts are retained as recorded, not relabelled as new upgrade tests.
+
+Current method-specific setup is documented in the [configured-method guide](../guides/upgraded-methods.md). Raw/feature-long inputs and model resources have stricter contracts than this processed-matrix workflow. A model can review newly registered artifact relationships without sending raw tables or report prose through the privacy gateway.
 
 <!-- BEGIN CHINESE TRANSLATION -->
 
@@ -351,4 +357,12 @@ PCA 选区包含六个精确映射的样本点，小输入框可直接提交图�
 隔离图片对话进入 Trash 后，可以用 Restore 恢复。
 **Stop**、**Guide**、缺盘处理和服务重启恢复见[运行控制](../guides/images-and-result-actions.md#ongoing-tasks-and-refresh)。
 
-可继续使用[场景提问示例](natural-language-examples.md)，把本流程改写为其他问题。请根据自己的检测类型和研究问题判断适用性。
+进一步使用[场景提问示例](natural-language-examples.md)、[小型合成检测教程](tested-workflows.md)，了解各自的输入与结果范围。一个研究的操作验证不代表所有检测类型与所有使用场景都已验证。
+
+
+
+## 本次记录研究的证据边界
+
+本教程记录声明的 GSE174302 交互与产物。两种测量定义来自同一队列，一致性不是独立验证。原截图与数值保持原记录，不改称升级的新测试。
+
+当前方法专用配置见[配置方法指南](../guides/upgraded-methods.md)。原始/特征长表和模型资源的契约比本教程已处理矩阵流程更严格。模型可读取新注册产物之间的支持关系，隐私网关不因此发送原表或报告正文。

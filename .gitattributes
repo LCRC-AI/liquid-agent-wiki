@@ -1,0 +1,2 @@
+# PDF streams are binary assets, even when their first block contains only text.
+*.pdf binary

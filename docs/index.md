@@ -12,7 +12,7 @@ LIQUID-Agent is a research tool, not a diagnostic service. Check input requireme
 
 ## Explore your release
 
-Open **History Versions → V0.1** for the [early-access release summary](releases/v0.1.md#release-summary) and its [Capability Atlas](releases/v0.1.md#capability-atlas), together on one page. V0.1 does **not** include the 3 October 2026 major scientific upgrade. Future releases use decimal version labels such as V0.2, with one page per released version.
+Read the [V0.2 release record](releases/v0.2.md) for research methods, task history, locally stored preferences and scientific figures. The [release log](releases/index.md) includes the V0.2-261128 model update. Explore the [current workspace gallery](getting-started/capability-atlas.md), [available capabilities](reference/capability-status.md) and [research bibliography](reference/bibliography.md). The [V0.1 release and historical gallery](releases/v0.1.md) remain available.
 
 <!-- BEGIN CHINESE TRANSLATION -->
 
@@ -30,4 +30,4 @@ LIQUID-Agent 是科研工具，不是诊断服务。解释结果前，请检查�
 
 ## 找到您使用的版本
 
-打开**历史版本 → V0.1**，即可在同一页查看[早鸟测试版总结](releases/v0.1.md#release-summary)和[功能画廊（ATLAS）](releases/v0.1.md#capability-atlas)。V0.1 **不包含** 2026 年 10 月 3 日的科学功能大升级。后续版本按 V0.2 等小数点编号归档，每个实际发布版本使用一个独立页面。
+[V0.2 更新记录](releases/v0.2.md)介绍了新增研究方法、任务历史、本地偏好和科研制图功能。[版本日志](releases/index.md)收录 V0.2-261128 的模型更新。可继续浏览[当前工作区图库](getting-started/capability-atlas.md)、[可用功能](reference/capability-status.md)和[研究文献](reference/bibliography.md)，或查阅 [V0.1 发布记录与历史图库](releases/v0.1.md)。
