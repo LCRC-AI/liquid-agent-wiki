@@ -43,7 +43,7 @@ export const portalNews: PortalNewsItem[] = [
         heading: "Follow more kinds of liquid-biopsy evidence",
         paragraphs: [
           "The analysis workspace now reaches further across the measurements used in liquid-biopsy research. Alongside established cfDNA, cfRNA and processed signal workflows, V0.2 brings LC–MS quality control and feature extraction from centroid mzML, feature-level protein comparisons, cfRNA target-sequence evidence and molecular representations. Fragment-length decomposition adds another way to reveal the structure of an observed cfDNA distribution.",
-          "Each route starts with what was actually measured. The workspace checks the assay, value scale, references and sample design before making a runnable plan, keeping biological samples, technical injections and declared patient pairing distinct. Figures, numerical tables, reports and provenance stay together so a researcher can examine what an operation produced and decide what comes next.",
+          "Each route starts with what was actually measured. The workspace checks the assay, value scale, references and sample design before making a runnable plan, keeping biological samples, technical injections and declared patient pairing distinct. Following a review by liquid biopsy experts, we clarified how the agent selects assay workflows, assesses the origin of plasma variants and interprets digital PCR when sample input is low. Figures, numerical tables, reports and provenance stay together so a researcher can examine what an operation produced and decide what comes next.",
         ],
       },
       {
