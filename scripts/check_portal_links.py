@@ -88,6 +88,9 @@ def check(root: Path):
                 errors.append(f"{relative}: missing {ref}")
         if relative.startswith(("docs/en/", "docs/zh/")) and file.name == "index.html":
             docs += 1
+            sources = [a["href"] for a in parser.anchors if "md-source" in a["class"]]
+            if sources != [SOFTWARE_URL, SOFTWARE_URL]:
+                errors.append(f"{relative}: header and mobile GitHub statistics must use {SOFTWARE_URL}, got {sources}")
             if len(parser.home) != 4:
                 errors.append(f"{relative}: expected header/mobile logos, brand title and back-to-home links")
             for prefix in ("/", "/liquid-agent-wiki/"):

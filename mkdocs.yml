@@ -2,7 +2,7 @@ site_name: LIQUID-Agent
 site_description: User documentation for the LIQUID-Agent liquid-biopsy workspace
 docs_dir: docs
 site_dir: site
-repo_url: https://github.com/LCRC-AI/liquid-agent-wiki
+repo_url: https://github.com/LCRC-AI/liquid-agent-release
 repo_name: GitHub
 edit_uri: blob/main/docs/
 theme:
