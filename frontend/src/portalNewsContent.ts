@@ -15,37 +15,18 @@ export const portalNews: PortalNewsItem[] = [
   {
     slug: "liquid-agent-is-open-source",
     title: "LIQUID-Agent is now open source",
-    summary: "Starting with V0.2, anyone can run the workbench, inspect the code behind an analysis and adapt it for their lab.",
-    subtitle: "An invitation to explore, question and improve the tools we use in liquid-biopsy research.",
+    summary: "Explore the code behind your analyses, adapt it for your lab and manage your research history on your own computer.",
+    subtitle: "The code is open to everyone. You manage your research history on your own computer.",
     date: "2026-12-10",
     dateLabel: "10 December 2026",
     illustration: "./assets/portal/news/open-source-box.png",
     introduction: [
-      "Today we’re opening the source code for LIQUID-Agent. Starting with V0.2, researchers, students and developers everywhere can download the workbench, run it on their own computers and build on it together.",
-      "We built LIQUID-Agent around a familiar moment in research. A figure catches your eye, and you want to know how the analysis produced it. Now you can follow that question all the way into the code.",
+      "With V0.2, we’re opening the code and research skills behind LIQUID-Agent. You can follow a figure back to the method that produced it, adapt a workflow for your lab and share improvements on GitHub.",
+      "LIQUID-Agent stores your conversations, results and preferences locally. You can revisit a study, restore or delete a conversation, and ask the agent to remember or forget a preference. You can also review what it has learned from your work and pause learning.",
+      "Run a model locally or connect to a cloud provider. If you choose a cloud model, the provider receives your requests and relevant context, such as analysis summaries.",
+      "The project’s own code is available under GPL-3.0-only. Third-party software, models and data retain their own terms.",
     ],
-    sections: [
-      {
-        heading: "Follow a result back to the method",
-        paragraphs: [
-          "Suppose you spot a second peak in a plot of cell-free DNA fragment lengths. In the workbench, you can ask about the peak and inspect the values behind it. With the source open, a colleague can also examine how the software fits the distribution, check the assumptions behind the curve and try a different approach on the same measurements.",
-          "The research skills are open too. You can read the guidance the agent uses to recognize an assay, choose a workflow and explain the limits of a result. If your lab handles a particular measurement differently, you can see exactly where your approaches diverge.",
-        ],
-      },
-      {
-        heading: "Bring your lab’s experience",
-        paragraphs: [
-          "Some of the most useful improvements start with a small observation. A unit needs a clearer label. A file from a different instrument uses an unfamiliar column name. A figure would be easier to interpret with a second view of the data. We invite you to share those observations, suggest changes or develop an adaptation that others can try.",
-          "We’re releasing the project’s own code under the GNU General Public License version 3 only (GPL-3.0-only). You can study, modify and share it under that license. Third-party software, models and datasets retain their own terms.",
-        ],
-      },
-      {
-        heading: "Open the workbench",
-        paragraphs: [
-          "You can get started without writing code. Download the source ZIP, extract it and follow the guided setup for macOS, Windows or Linux. The workbench opens in your browser. From there, bring a research question, choose your model and explore the evidence with your team.",
-        ],
-      },
-    ],
+    sections: [],
     resources: [
       { label: "View on GitHub", href: "https://github.com/LCRC-AI/liquid-agent-release" },
       { label: "Installation guide", href: "./docs/en/getting-started/installation/" },
