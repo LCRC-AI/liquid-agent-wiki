@@ -4,8 +4,6 @@ import { currentLanguage } from "./i18n";
 import { findPortalNews, getLatestPortalNews, getSortedPortalNews } from "./portalNewsContent";
 import "./portal-news.css";
 
-const INSTALLER_DOWNLOAD = "https://huggingface.co/datasets/LCRC-AI/liquid-agent";
-
 function newsResourceHref(href: string) {
   return href.startsWith("./docs/en/")
     ? href.replace("./docs/en/", `./docs/${currentLanguage() === "zh-CN" ? "zh" : "en"}/`)
@@ -75,7 +73,7 @@ export function PortalNewsArticle({ route }: { route: string }) {
       </div>
       <footer className="liquid-news-article-ending">
         <nav className="liquid-news-article-links" aria-label="Announcement resources">
-          {(item.resources ?? [{ label: "Download installer", href: INSTALLER_DOWNLOAD }]).map(resource => {
+          {item.resources.map(resource => {
             const external = /^https?:\/\//i.test(resource.href);
             return <a className="liquid-text-link" href={newsResourceHref(resource.href)} key={resource.href}
               target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>{resource.label}</a>;

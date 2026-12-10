@@ -11,47 +11,33 @@ the terminal shell. Scientific computation runs locally; configured model reques
 `liquid-agent`, `liquid-agent web` and `liquid-agent client` all open the local agent workspace
 directly at `/#/agent`.
 
-- **Public website:** publish the homepage and Docs to GitHub Pages for visitors
-  to browse before installation. **Try it** always opens **Getting Started >
-  Installation** in the saved Docs language. No local-service probing is performed.
-- **Local application:** launch the installed workspace with `liquid-agent web`.
-  Use `liquid-agent wiki` (also `liquid-agt wiki` or `liq wiki`) to open the separately deployed public homepage and Docs. In the interactive CLI, type `wiki` or `/wiki`; `portal` remains a compatible alias.
+## Public Portal and Documentation
 
-## Portal
+The [public portal](https://lcrc-ai.github.io/liquid-agent-wiki/) introduces the project and links to the [installation guide](installation.md). From a terminal, `liquid-agent wiki` opens the public website. In an interactive CLI session, use `wiki` or `/wiki`.
 
-The public portal uses a dark, full-screen water homepage with concise navigation:
+In the local workbench, open an empty conversation and click **Portal guide** to read the installation article in the current interface language. The article and its navigation work offline while the workbench is running.
 
-Portal pages are English-only and have no language switch. Visiting the portal
-preserves your saved Docs and local workspace language preferences.
+The portal is English-only. For practical examples, use the
+[illustrated workspace walkthrough](workspace-walkthrough.md) and
+[scenario prompts](natural-language-examples.md) in Docs. These explain how to
+attach data, review a plan, run a supported step, and inspect local results.
 
 - **Explore** (`/#/explore`) introduces the liquid-biopsy workspace with a research workflow and a demo that can be stopped or played.
 - **Our story** (`/#/story`) presents the scientific background and research ambition, with links to the University of Leicester's source material.
 - **Docs** provides installation, feature guides, usage instructions and illustrated workflow examples in English and Simplified Chinese.
-- **Try it** opens the [Installation](installation.md) page in your saved Docs language, where the existing **Join the Waitlist** button provides the early-access application path.
-- The footer links to user guides, examples, the public portal repository and the [Terms of Use](../release-terms.md).
-
-The water background can be paused. Reduced-motion preferences show a still image
-until playback is explicitly requested; a still image is also available if the
-video cannot play. The portal does not run an analysis or automatically open a
-local workspace. After receiving access and installing the software, launch the
-local workspace with `liquid-agent web`.
-
-Older gallery, guide and about bookmarks lead to the relevant Docs page or the
-new **Explore** and **Our story** pages.
+- **Try it** opens the [Installation](installation.md) page in your saved Docs language, where you can download the source. **Join the Waitlist** is for the separate early-access programme. The public website does not check for or launch a local workspace.
+- The footer links to user guides, examples, the software source on GitHub and the [Terms of Use](../release-terms.md).
 
 ## Interface Language
 
-The public portal always displays English and has no language selector.
-Its Docs links follow your saved documentation language without changing it.
-
-Select **English** or **Chinese** in Docs or the local workspace header.
-Expand the left workspace panel first if it is collapsed.
-English is the default for the workbench and language-neutral Docs entry, even
-with a Chinese browser or operating system. Chinese is an explicit option.
-The browser remembers your choice across pages and reloads and synchronises it
-between tabs on the same origin. Returning from the English portal preserves
-that choice. A publicly hosted Docs site and the localhost app have separate
-browser preferences.
+Select **English** or **Chinese** using the globe selector in the workspace
+header, next to **Colour theme**. Expand the left workspace panel first if it is
+collapsed. Docs has its own language selector. A fresh workbench or language-neutral
+Docs entry starts in English, even with a Chinese browser or operating system.
+Chinese is an explicit option; your choice is remembered across reloads.
+The public portal stays English-only and does not overwrite an explicitly chosen
+workbench or documentation language. A hosted website and the localhost app have
+separate browser preferences.
 
 Switching the **workbench** interface language does not reload its page, create a
 new conversation, clear a draft, change the GPT model, or interrupt a running task.
@@ -70,7 +56,10 @@ setting; no automatic translation call or extra data upload is performed.
 
 ## Colour Themes
 
-Use **Colour theme** alongside **LIQUID-Agent** in the workbench header. Its palettes are **Soft sage** (default), **Soft rose**, **Light blue** and **Warm stone**. Expand the left workbench panel if it is collapsed. The Portal uses its fixed dark design and has no theme chooser; visiting it does not overwrite the workbench preference.
+Use **Colour theme** alongside **LIQUID-Agent** in the workspace header.
+The available palettes are **Soft sage** (default), **Soft rose**, **Light blue**,
+and **Warm stone**. Expand the left workspace panel to reach the selector when
+the panel is collapsed. This control changes the workbench theme.
 
 Only interface colours change: backgrounds, borders, text accents, and controls.
 Panel layout, conversation state, analysis settings, and the colours encoded in
@@ -169,7 +158,7 @@ regenerates the next plan automatically. The preview area is markdown-first: the
 selected run report is the main user-facing artifact, with key result tables and
 static PNG figures rendered inside the report when available. Backend JSON/TXT
 artifacts and generated HTML pages are hidden from the default user view unless
-they are needed for audit, follow-up, or developer inspection. Ledger artifacts
+you need them for an audit or follow-up. Ledger artifacts
 such as plan records, result evaluations, and `analysis_concept_book.json`
 remain available to the backend and CLI follow-up path, but they do not create
 extra UI modes.
@@ -201,31 +190,11 @@ liquid-agent web
 liquid-agent client
 ```
 
-After early-access approval, choose the local installation or launch command:
+## Open the workbench again
 
-| Path | Use it when | Command |
-| --- | --- | --- |
-| One-click Mac | a local user opens the file from Finder and enters the user data directory when prompted | `./install_liquid_agent.command` |
-| Terminal install | a workstation or remote shell needs explicit setup logs | `./scripts/install_liquid_agent_cli.sh --user-data-dir "$HOME/Liquid Agent Data"` |
-| Web workspace | an installed user wants to chat, attach data, and analyse | `liquid-agent web` |
-| Direct work | a returning user wants the agent workspace immediately | `liquid-agent client` |
+Keep the extracted source folder after [installation](installation.md). On a Mac, double-click `start_liquid_web.command` in that folder. On Windows, double-click `start_liquid_web_windows.cmd`. On Linux, open a new terminal and run `liquid-agent`. Leave the launch window open while the browser is in use.
 
-The launcher calls the same Python analysis kernel behind the scenes. The
-installer captures the active user environment, so users do not need to activate
-that environment before running `liquid-agent web` or `liquid-agent client`. Use `LIQUID_AGENT_ENV=<env>`
-only if you intentionally want another conda environment.
-
-## One-Click Launcher
-
-On macOS, the repository also includes:
-
-```bash
-start_liquid_web.command
-```
-
-Double-clicking that file starts the local server through the same npm launcher
-and opens the browser. The server is configured for local use and shuts down
-after the browser page is closed.
+If you installed in an existing conda environment, the launcher remembers it. Set `LIQUID_AGENT_ENV=<env>` only when you want to switch environments.
 
 Stopping a task is different from closing the page: a stop request terminates
 the active scientific child process group and leaves the local service available
@@ -441,36 +410,29 @@ When explicitly selected, a supported current-message tabular upload can receive
 
 `liquid-agent web` 和 `liquid-agent client` 都直接在 `/#/agent` 打开本地智能体工作台。
 
-- **公开网站：**将首页和 Docs 发布到 GitHub Pages，供访客在安装前浏览。**Try it** 始终直接打开所选语言的**入门 > 安装**页面，不探测本地服务。
-- **本地应用：**使用 `liquid-agent web` 启动已安装的工作台。使用 `liquid-agent wiki`（也可用 `liquid-agt wiki` 或 `liq wiki`）打开单独部署的公开主页和 Docs。在 CLI 中输入 `wiki` 或 `/wiki` 也可打开主页；`portal` 保留为兼容入口。
+## 公开门户与文档
 
-## 门户
+[公开门户](https://lcrc-ai.github.io/liquid-agent-wiki/)介绍项目并提供[安装指南](installation.md)。在终端中运行 `liquid-agent wiki` 可打开公开网站。在 CLI 对话中也可以输入 `wiki` 或 `/wiki`。
 
-公开门户采用暗色全屏水面首页，并提供简洁的导航。门户页面固定显示英文，不提供语言切换；访问门户会保留 Docs 和本地工作台已保存的语言偏好：
+在本地工作台打开空白对话，点击**使用指南**即可阅读当前界面语言的安装文章。工作台运行期间，文章和文档导航均可离线使用。
+
+门户只使用英语。具体操作示例位于 Docs 的[工作区图文教程](workspace-walkthrough.md)
+和[场景提问示例](natural-language-examples.md)，说明如何添加数据、审阅计划、
+运行受支持的步骤及检查本地结果。
 
 - **探索**（`/#/explore`）通过科研工作流和可停止／播放的动态演示介绍液体活检工作台。
 - **我们的故事**（`/#/story`）介绍科学背景与科研愿景，并链接到莱斯特大学的相关资料。
 - **Docs** 提供英文和简体中文的安装教程、功能说明、使用指南与图文工作流示例。
-- **Try it** 按照已保存的 Docs 语言打开[安装页面](installation.md)，其中原有的 **Join the Waitlist** 按钮用于申请早期使用权限。
-- 页脚提供用户指南、示例、公开门户仓库和[使用条款](../release-terms.md)的链接。
-
-水面背景可以暂停；偏好减少动态效果时，在用户主动播放之前显示静态画面，
-视频无法播放时也有静态回退。门户不会运行分析或自动打开本地工作台。
-获得访问权限并安装软件后，可使用 `liquid-agent web` 启动本地工作台。
-
-旧的示例库、指南和关于页面书签会前往相应的 Docs 页面，或新的**探索**与
-**我们的故事**页面。
+- **Try it** 按照已保存的 Docs 语言打开[安装页面](installation.md)，可在该页下载源码。**Join the Waitlist** 按钮用于另行申请早期试用。公开网站不会探测或启动本地工作台。
+- 页脚提供用户指南、示例、GitHub 软件源码和[使用条款](../release-terms.md)的链接。
 
 ## 界面语言
 
-公开门户始终显示英文，不提供语言选择器。门户中的 Docs 链接沿用已保存的
-文档语言，访问门户不会更改这一偏好。
-
-通过 Docs 或本地工作区标题栏选择 **English** 或**简体中文**。如果左侧工作区
-已收起，请先展开。工作台和不指定语言的文档入口默认使用英文，即使浏览器或
-操作系统为中文也一样。中文需主动选择；浏览器会跨页面和刷新记住选择，并在
-同源标签页之间同步。从英文门户返回后，原有语言选择仍会保留。公开部署的
-Docs 与本地应用属于不同来源，语言偏好分别保存。
+通过工作区标题栏中、主题颜色旁的地球图标选择 **English** 或**简体中文**。
+如果左侧工作区已收起，请先展开。Docs 有独立的语言选择器。即使浏览器或
+操作系统为中文，首次打开工作台或不指定语言的文档入口仍使用英语；
+中文需主动选择，刷新后继续保留。公开门户始终使用英语，访问门户不会覆盖
+您明确选择的工作台或文档语言。公开网站与本地应用属于不同来源，浏览器偏好分别保存。
 
 切换**工作台**界面语言不会刷新其页面、创建新对话、清空草稿、更换 GPT 模型或中断任务。
 Docs 语言控件导航到对应英文或中文文档页面。浏览器禁用存储时，工作台当前页面
@@ -486,7 +448,7 @@ Docs 语言控件导航到对应英文或中文文档页面。浏览器禁用存
 
 ## 颜色主题
 
-在工作台标题 **LIQUID-Agent** 旁使用 **Colour theme**，配色为 **Soft sage**（默认）、**Soft rose**、**Light blue** 和 **Warm stone**；左侧工作台收起时先展开。门户使用固定深色设计，没有主题选择器，访问它不改写工作台偏好。
+在工作区标题区域 **LIQUID-Agent** 旁边使用 **Colour theme**。可选配色包括 **Soft sage**（默认，柔和鼠尾草绿）、**Soft rose**（淡玫瑰红）、**Light blue**（浅蓝）和 **Warm stone**（暖石色）。如果左侧工作区面板已折叠，需要先展开面板才能使用该选择器。此控件调整工作台主题。
 
 主题只改变界面颜色，包括背景、边框、文本强调色和控件。面板布局、对话状态、分析设置以及科学图形中编码的颜色均不会改变。选择主题不会发起 LLM 请求，不会重启服务，也不会执行分析。
 
@@ -576,26 +538,11 @@ liquid-agent web
 liquid-agent client
 ```
 
-获准早期使用后，可选择对应的本地安装或启动命令：
+## 再次打开工作台
 
-| 路径 | 适用情况 | 命令 |
-| --- | --- | --- |
-| Mac 一键安装 | 从 Finder 打开文件并按提示输入用户信息目录 | `./install_liquid_agent.command` |
-| 终端安装 | 工作站或远程 Shell 需要明确的安装日志 | `./scripts/install_liquid_agent_cli.sh --user-data-dir "$HOME/Liquid Agent Data"` |
-| Web 工作台 | 已安装的用户准备对话、添加数据并分析 | `liquid-agent web` |
-| 直接工作 | 返回的用户希望立即进入智能体工作区 | `liquid-agent client` |
+[安装](installation.md)后请保留解压的源码文件夹。在 Mac 上双击该文件夹中的 `start_liquid_web.command`，在 Windows 上双击 `start_liquid_web_windows.cmd`，在 Linux 上新开终端运行 `liquid-agent`。使用浏览器期间请保持启动窗口打开。
 
-启动器在后台调用相同的 Python 分析内核。安装程序会记录用户当前启用的环境，因此运行 `liquid-agent web` 或 `liquid-agent client` 前无需再激活该环境。只有明确希望使用另一个 conda 环境时，才使用 `LIQUID_AGENT_ENV=<env>`。
-
-## 一键启动器
-
-在 macOS 上，仓库还提供：
-
-```bash
-start_liquid_web.command
-```
-
-双击该文件会通过同一个 npm 启动器启动本地服务并打开浏览器。服务按本地使用方式配置，并在浏览器页面关闭后退出。
+如果使用已有的 conda 环境安装，启动器会记住该环境。只有需要切换时才设置 `LIQUID_AGENT_ENV=<env>`。
 
 停止任务和关闭页面是两种不同操作：停止请求会终止当前科学分析子进程组，但保留本地服务，以便继续发送消息或明确恢复任务。关闭最后一个本地客户端页面时，服务及其活动任务会一并退出，避免遗留分析进程。
 

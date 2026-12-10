@@ -10,7 +10,7 @@
 
 A citation can support method advice, study design or an implemented subset. **It does not establish that the complete published method is executable, clinically validated or licensed for redistribution.** Consult [Capability Matrix](capability-matrix.md), [Upgrade Method Contracts](upgrade-method-contracts.md) and [Research Validation](research-validation.md) for current execution and validation boundaries.
 
-Summaries are original paraphrases of author abstracts retrieved through PubMed/Europe PMC, publisher-deposited Crossref abstracts, or the linked publisher/preprint pages; selected full-text reporting guidance was consulted where an abstract was unavailable. They are reading aids, not claims that every full paper, supplement or dataset has been independently reproduced. Publication year follows the cited journal issue or preprint record; it can differ from the year embedded in a DOI. The count describes this explicit directory scope, not every indirect citation in historical development logs or dependency documentation.
+Summaries are original paraphrases of author abstracts retrieved through PubMed/Europe PMC, publisher-deposited Crossref abstracts, or the linked publisher/preprint pages; selected full-text reporting guidance was consulted where an abstract was unavailable. They are reading aids, not claims that every full paper, supplement or dataset has been independently reproduced. Publication year follows the cited journal issue or preprint record; it can differ from the year embedded in a DOI.
 
 ## Overview and reporting
 
@@ -33,7 +33,6 @@ Collins GS et al. · *BMJ (Clinical research ed.)* · 2024.
 TRIPOD+AI provides a 27-item reporting checklist for studies developing or evaluating clinical prediction models using regression or machine learning. It guides transparent reporting of liquid-biopsy prediction research, including data handling, performance, fairness and limitations, rather than certifying a model's clinical readiness.
 
 [DOI](https://doi.org/10.1136/bmj-2023-078378) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/38626948/)
-
 
 ## cfDNA fragmentation and chromatin
 
@@ -207,7 +206,6 @@ DELFI demonstrates that genome-wide cfDNA fragmentation patterns differ between 
 
 [DOI](https://doi.org/10.1038/s41586-019-1272-6) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/31142840/)
 
-
 ## Copy number and tumour-informed monitoring
 
 <a id="b020"></a>
@@ -299,7 +297,6 @@ Boeva V et al. · *Bioinformatics (Oxford, England)* · 2012.
 Control-FREEC normalises and segments sequencing read depth and B-allele frequencies to estimate copy number and allelic changes, using matched normals when available to distinguish somatic events. It informs copy-number and loss-of-heterozygosity analysis, while performance remains dependent on coverage, sample mixture and reference inputs.
 
 [DOI](https://doi.org/10.1093/bioinformatics/btr670) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/22155870/)
-
 
 ## Methylation and deconvolution
 
@@ -513,7 +510,6 @@ Bismark integrates bisulfite-read mapping and methylation calling, distinguishin
 
 [DOI](https://doi.org/10.1093/bioinformatics/btr167) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/21493656/)
 
-
 ## cfRNA and sequence representations
 
 <a id="b050"></a>
@@ -636,7 +632,6 @@ featureCounts efficiently assigns aligned reads to declared genomic features usi
 
 [DOI](https://doi.org/10.1093/bioinformatics/btt656) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/24227677/)
 
-
 ## Platelets, circulating cells and extracellular vesicles
 
 <a id="b062"></a>
@@ -728,7 +723,6 @@ Pritchard CC et al. · *Cancer prevention research (Philadelphia, Pa.)* · 2012.
 This study showed that many reported circulating miRNA cancer biomarkers are abundant in blood cells and that blood counts and haemolysis can substantially change plasma miRNA levels. It supports checking blood-cell composition and haemolysis before interpreting miRNA differences as tumour-specific signals.
 
 [DOI](https://doi.org/10.1158/1940-6207.capr-11-0370) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/22158052/)
-
 
 ## ctDNA variants and residual-disease assay design
 
@@ -862,7 +856,6 @@ This review compares somatic single-nucleotide variant callers, their models, in
 
 [DOI](https://doi.org/10.1016/j.csbj.2018.01.003) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/29552334/)
 
-
 ## Clinical MRD and multicancer studies
 
 <a id="b084"></a>
@@ -945,7 +938,6 @@ CancerSEEK combines circulating protein measurements with cfDNA mutations to stu
 
 [DOI](https://doi.org/10.1126/science.aar3247) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/29348365/)
 
-
 ## Plasma proteomics and metabolomics
 
 <a id="b092"></a>
@@ -1008,7 +1000,6 @@ This protocol describes serum and plasma GC-MS and UPLC-MS metabolomic workflows
 
 [DOI](https://doi.org/10.1038/nprot.2011.335) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/21720319/)
 
-
 ## Digital PCR
 
 <a id="b098"></a>
@@ -1030,7 +1021,6 @@ Brink BG et al. · *Bioinformatics (Oxford, England)* · 2018.
 ddPCRclust automates clustering and visualization of multiplexed Bio-Rad droplet-amplitude data and compares results with manual analysis. It motivates the system's independent clustering suggestions, which remain subject to human review before quantitative partition counts are accepted.
 
 [DOI](https://doi.org/10.1093/bioinformatics/bty136) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/29534153/)
-
 
 ## Multi-omics and genomic encoders
 
@@ -1104,7 +1094,7 @@ For software repositories, package documentation, reference resources and runtim
 
 引用可用于方法建议、研究设计或已实现的子集，**并不证明完整原文方法已经可执行、经过临床验证或获准再分发。** 当前执行与验证范围请查阅[能力矩阵](capability-matrix.md)、[升级方法契约](upgrade-method-contracts.md)及[研究验证](research-validation.md)。
 
-各条简述为重新组织语言的内容概括，依据通过 PubMed/Europe PMC 获取的作者摘要、出版商提交给 Crossref 的摘要，或所链接的出版商及预印本页面；摘要缺失的报告规范另查阅相应全文内容。它们用于辅助阅读，不表示每篇全文、补充材料或数据集都已独立复现。年份采用所引期刊卷期或预印本记录，可能与 DOI 中的年份不同。数量仅对应本目录的明确范围，不是历史开发记录或依赖说明中所有间接引用的总和。
+各条简述为重新组织语言的内容概括，依据通过 PubMed/Europe PMC 获取的作者摘要、出版商提交给 Crossref 的摘要，或所链接的出版商及预印本页面；摘要缺失的报告规范另查阅相应全文内容。它们用于辅助阅读，不表示每篇全文、补充材料或数据集都已独立复现。年份采用所引期刊卷期或预印本记录，可能与 DOI 中的年份不同。
 
 ## 概览与报告规范
 
@@ -1127,7 +1117,6 @@ Collins GS et al. · *BMJ (Clinical research ed.)* · 2024.
 TRIPOD+AI 为采用回归或机器学习开发、评估临床预测模型的研究提供了 27 项报告清单。它指导液体活检预测研究透明报告数据处理、性能、公平性与局限，而不是对模型临床可用性作出认证。
 
 [DOI](https://doi.org/10.1136/bmj-2023-078378) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/38626948/)
-
 
 ## cfDNA 片段组与染色质
 
@@ -1301,7 +1290,6 @@ DELFI 证明癌症与对照的全基因组 cfDNA 片段模式存在差异，并�
 
 [DOI](https://doi.org/10.1038/s41586-019-1272-6) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/31142840/)
 
-
 ## 拷贝数与肿瘤知情监测
 
 <a id="b020-zh"></a>
@@ -1393,7 +1381,6 @@ Boeva V et al. · *Bioinformatics (Oxford, England)* · 2012.
 Control-FREEC 对测序读深和 B 等位基因频率进行归一化与分段，估计拷贝数和等位基因改变，并在有配对正常样本时区分体细胞事件。它为拷贝数及杂合性缺失分析提供参考，性能仍受覆盖、样本混合比例和参考输入影响。
 
 [DOI](https://doi.org/10.1093/bioinformatics/btr670) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/22155870/)
-
 
 ## 甲基化与反卷积
 
@@ -1607,7 +1594,6 @@ Bismark 将亚硫酸氢盐测序读段比对与甲基化判读整合，并区分
 
 [DOI](https://doi.org/10.1093/bioinformatics/btr167) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/21493656/)
 
-
 ## cfRNA 与序列表示
 
 <a id="b050-zh"></a>
@@ -1730,7 +1716,6 @@ featureCounts 根据注释高效地将已比对 RNA 或 DNA 测序读段分配�
 
 [DOI](https://doi.org/10.1093/bioinformatics/btt656) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/24227677/)
 
-
 ## 血小板、循环细胞与细胞外囊泡
 
 <a id="b062-zh"></a>
@@ -1822,7 +1807,6 @@ Pritchard CC et al. · *Cancer prevention research (Philadelphia, Pa.)* · 2012.
 该研究发现，许多已报道的循环 miRNA 癌症标志物在血细胞中高表达，血细胞计数和溶血可显著改变其血浆水平。它支持在将 miRNA 差异解释为肿瘤特异信号之前，检查血细胞组成和溶血影响。
 
 [DOI](https://doi.org/10.1158/1940-6207.capr-11-0370) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/22158052/)
-
 
 ## ctDNA 变异与残留病灶检测设计
 
@@ -1956,7 +1940,6 @@ Xu C et al. · *Computational and structural biotechnology journal* · 2018.
 
 [DOI](https://doi.org/10.1016/j.csbj.2018.01.003) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/29552334/)
 
-
 ## 临床 MRD 与多癌种研究
 
 <a id="b084-zh"></a>
@@ -2039,7 +2022,6 @@ CancerSEEK 将循环蛋白测量与 cfDNA 变异结合，研究多种可切除�
 
 [DOI](https://doi.org/10.1126/science.aar3247) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/29348365/)
 
-
 ## 血浆蛋白组与代谢组
 
 <a id="b092-zh"></a>
@@ -2102,7 +2084,6 @@ Dunn WB et al. · *Nature protocols* · 2011.
 
 [DOI](https://doi.org/10.1038/nprot.2011.335) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/21720319/)
 
-
 ## 数字 PCR
 
 <a id="b098-zh"></a>
@@ -2124,7 +2105,6 @@ Brink BG et al. · *Bioinformatics (Oxford, England)* · 2018.
 ddPCRclust 自动聚类和显示 Bio-Rad 多重液滴幅度数据，并与人工分析比较。它支持本系统独立聚类建议；接受用于定量的分区计数前仍须人工复核。
 
 [DOI](https://doi.org/10.1093/bioinformatics/bty136) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/29534153/)
-
 
 ## 多组学与基因组编码器
 

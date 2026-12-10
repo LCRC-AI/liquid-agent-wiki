@@ -7,6 +7,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
+SOFTWARE_URL = "https://github.com/LCRC-AI/liquid-agent-release"
+CODE_LICENSE = SOFTWARE_URL + "/blob/main/LICENSE"
+SOURCE_ZIP = SOFTWARE_URL + "/archive/refs/heads/main.zip"
 WAITLIST_URL = "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=as2-rtQxAUuVzoJ0r-hT2crr7c84XABNtm_gHP1xL7VUN0owN1JPSFlaRzlCWVlCME1IMTNKWFlENC4u"
 
 
@@ -49,6 +52,9 @@ def check(root: Path):
         parser = Links()
         parser.feed(file.read_text(encoding="utf-8"))
         if relative in ("docs/en/getting-started/installation/index.html", "docs/zh/getting-started/installation/index.html"):
+            links = {anchor["href"] for anchor in parser.anchors}
+            if not {SOFTWARE_URL, SOURCE_ZIP, CODE_LICENSE}.issubset(links):
+                errors.append(f"{relative}: missing the software repository, source ZIP or code license")
             waitlist = [anchor for anchor in parser.anchors if anchor["text"].strip() == "Join the Waitlist"]
             if (len(waitlist) != 1 or "md-button--primary" not in waitlist[0]["class"]
                     or waitlist[0]["href"] != WAITLIST_URL):
@@ -97,10 +103,14 @@ def check(root: Path):
         raise SystemExit("Built Try it actions must open installation documentation without a launch/probe query.")
     if "release-terms/" not in portal_javascript or "Terms of Use" not in portal_javascript:
         raise SystemExit("Built portal footer must link to the Terms of Use page.")
+    if CODE_LICENSE not in portal_javascript:
+        raise SystemExit("Built portal must link to the software license.")
+    if SOURCE_ZIP not in portal_javascript:
+        raise SystemExit("Built announcement must link to the public source ZIP.")
     public_text = {".html", ".js", ".css", ".json", ".txt", ".xml"}
-    if any("LCRC-AI/liquid-agent-release" in path.read_text(encoding="utf-8", errors="ignore")
+    if any("huggingface.co/datasets/LCRC-AI/liquid-agent" in path.read_text(encoding="utf-8", errors="ignore")
            for path in root.rglob("*") if path.is_file() and path.suffix in public_text):
-        raise SystemExit("Public build must not expose the private release repository URL.")
+        raise SystemExit("Public build still links to the retired installer downloads.")
     if (root / "docs/en/assets/workspace-handoff.js").exists() or (root / "docs/zh/assets/workspace-handoff.js").exists():
         raise SystemExit("Local-workspace handoff script must not be included in the public docs build.")
     print(f"PASS: {count} local references; {docs} documentation pages with four working home links at root and under a project prefix.")

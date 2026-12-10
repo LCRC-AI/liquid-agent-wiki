@@ -93,8 +93,7 @@ from the code installation, so attaching a data disk or upgrading Python/npm doe
 not redirect or overwrite it. Older installations without an explicit selected
 location retain their normal per-user application configuration directory on
 macOS, Windows or Linux. `LIQUID_AGENT_USER_MEMORY_ROOT` explicitly overrides
-this location for managed or customized deployments. This directory is excluded
-from Git and package data.
+this location for managed or customized deployments. Keep this directory private when sharing the project folder.
 
 Task folders use the existing conversation-owned output root, normally on the
 configured data disk under `.liquid-agent/conversations/<task-hash>/`. They are
@@ -257,7 +256,7 @@ GPT 运行层的自动上下文压缩用于控制单次对话的上下文长度�
 用户记忆跟随安装时选择的个人信息存储目录，与研究数据集路径和代码安装目录相互独立；
 挂载数据盘或升级 Python／npm 包都不会把它改写到别处。没有显式选择目录的旧安装继续使用
 macOS、Windows 或 Linux 各自标准的用户级应用配置目录。托管或自定义部署可用
-`LIQUID_AGENT_USER_MEMORY_ROOT` 明确改写位置；该目录排除在 Git 和安装包数据之外。
+`LIQUID_AGENT_USER_MEMORY_ROOT` 明确改写位置。分享项目文件夹时，请勿附上这一私人目录。
 
 任务记忆沿用既有任务输出目录，默认在数据盘的 `.liquid-agent/conversations/<任务哈希>/` 下，
 不写入原始输入数据集。多个任务共用数据集、多个数据集参与一个任务、纯聊天任务，都各自独立。

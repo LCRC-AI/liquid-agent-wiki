@@ -58,8 +58,7 @@ MiMo 9B was downloaded and registered alongside other models. Inference on MiMo 
 
 ### Additional managed downloads — 11 October 2026
 
-**Manage local models** includes seven additional multimodal models, bringing
-the library to eleven entries. Every new entry starts as **Not installed** and
+The October update added seven multimodal models to **Manage local models**, bringing the library to eleven at that time. Every new entry starts as **Not installed** and
 uses the same download icon, progress, pause, continue and abandon controls as
 the existing models. Downloading installs model files and saves their local
 configuration; it does not load the model or select it for the conversation.
@@ -76,7 +75,7 @@ restricted to this cross-platform path; Linux-only managed recipes are not offer
 The retained engine supports compatible macOS, Windows and Linux installations;
 sufficient compatible hardware and memory are still required for each model.
 
-All eleven Web library entries, including the original Qwen/Muse models, check
+All Web library entries, including the original Qwen/Muse models, check
 disk space and the supported download platform/runtime before file installation.
 Downloading does not require enough RAM/VRAM to run the model on that computer.
 Explicit **Use** separately checks the inference runtime and memory requirements.
@@ -98,17 +97,11 @@ local profile API; existing private configurations are preserved. Explicit
 model selection continues the same conversation and task, without resetting
 history, attachments or completed scientific results.
 
-The October download, registration, protocol and interface paths were checked with
-isolated simulations and browser operations. No full model weights
-or real GPU inference were tested on this computer. These
-checks do not establish image reasoning, long-context quality or scientific
-performance. The workbench exposes text and image input; an Omni model's
-audio/video capabilities do not add corresponding product workflows.
+Check image interpretation, long conversations and tool use with representative examples on your own hardware. The workbench accepts text and images, including when you choose an Omni model.
 
-Local models can be added after either installer mode. In the Web workspace,
-open the model menu and choose **Manage local models**. Files go into the
-installation's private user-data directory under `models/`; no research-data
-folder is reused for weights. Ineligible downloads remain visible but disabled
+### Download from the workbench
+
+After [installing LIQUID-Agent](../getting-started/installation.md), open the model menu, choose **Manage local models** and select a download. Files go in the `models/` folder under the personal data directory you chose during setup. Ineligible downloads remain visible but disabled
 with their reason. Installation does not change cloud keys or the selected
 provider.
 
@@ -121,25 +114,28 @@ controls. Completion verifies the downloaded manifest/files without loading the
 model and shows a green completion mark. Explicit selection clears that mark
 and starts the appropriate managed inference runtime when needed.
 
-The base installer has an optional local-model choice. Select an absolute user
-data directory outside the project source; weights go in its `models/` child. On macOS/Linux:
+### Advanced command-line setup
+
+If you manage your own Python 3.12 and Node.js environment, you can include local models when installing from source. Run these commands in the extracted project folder. Replace the example data directory with your own absolute path outside that folder.
+
+On macOS or Linux, run the following command.
 
 ```bash
-./scripts/install_liquid_agent_cli.sh --user-data-dir "$HOME/Liquid Agent Data" --with-local-models
+./scripts/install_liquid_agent_cli.sh --user-data-dir "$HOME/LIQUID-Agent-Data" --with-local-models
 ```
 
-On Windows, use an activated Python 3.12 and Node.js environment:
+On Windows, use PowerShell.
 
 ```powershell
-.\scripts\install_liquid_agent_cli.ps1 -UserDataDir "D:\Liquid Agent Data" -WithLocalModels
+.\scripts\install_liquid_agent_cli.ps1 -UserDataDir "D:\LIQUID-Agent-Data" -WithLocalModels
 ```
 
 For an existing installation, first review a download-free capacity plan:
 
 ```bash
 liquid-agent local-models hardware
-liquid-agent local-models setup --models-dir "$HOME/Liquid Agent Data/models" --dry-run
-liquid-agent local-models setup --models-dir "$HOME/Liquid Agent Data/models" --install-runtime
+liquid-agent local-models setup --models-dir "$HOME/LIQUID-Agent-Data/models" --dry-run
+liquid-agent local-models setup --models-dir "$HOME/LIQUID-Agent-Data/models" --install-runtime
 ```
 
 The second command does not create model directories or change provider defaults.
@@ -181,8 +177,8 @@ From a repository checkout, use the supplied `configs/local-models-muse.json`
 (profile ID `muse`), replacing the model storage path:
 
 ```bash
-liquid-agent local-models setup --models-dir "$HOME/Liquid Agent Data/models" --models-list configs/local-models-muse.json --dry-run
-liquid-agent local-models setup --models-dir "$HOME/Liquid Agent Data/models" --models-list configs/local-models-muse.json --install-runtime
+liquid-agent local-models setup --models-dir "$HOME/LIQUID-Agent-Data/models" --models-list configs/local-models-muse.json --dry-run
+liquid-agent local-models setup --models-dir "$HOME/LIQUID-Agent-Data/models" --models-list configs/local-models-muse.json --install-runtime
 liquid-agent local-models serve
 ```
 
@@ -392,10 +388,10 @@ A private endpoint can still be a misconfigured forwarding server; configure and
 verify the server you operate.
 
 The local Web API rejects foreign browser origins and rebound Host names before
-running an operation. The public portal does not probe the local API; **Try it**
-opens the installation documentation directly. The managed HF daemon rejects direct
-browser requests. These checks are not user authentication: keep the application
-on loopback; a private LAN inference server needs its own access controls.
+running an operation. A read-only health endpoint reports local service status
+without executing an analysis. The managed HF daemon rejects direct browser
+requests. These checks are not user authentication: keep the application on
+loopback; a private LAN inference server needs its own access controls.
 
 These settings are not a proof that the **entire application** is offline.
 Literature retrieval, dependency/model downloads and explicitly networked tools
@@ -451,13 +447,12 @@ MiMo 9B 已实测下载并与其他模型共同安装、登记。MiMo 9B、Bonsa
 
 ### 新增托管下载模型 — 2026 年 10 月 11 日
 
-**管理本地模型**新增 7 个图文模型，模型库共 11 项。新增条目统一显示为
+10 月，**管理本地模型**新增 7 个图文模型，模型库当时共 11 项。新增条目统一显示为
 **未安装**，使用与原有模型相同的下载图标、进度、暂停、继续和放弃操作。
 下载会安装模型文件并保存本地配置，不会加载模型，也不会自动选择它进行对话。
 
 新增型号为 Gemma 4 E2B、E4B、12B、26B-A4B、31B；Qwen3.6-35B-A3B；
-Nemotron 3 Nano Omni 30B-A3B Reasoning 家族。官方标签和模型卡链接见上方
-英文表格。
+Nemotron 3 Nano Omni 30B-A3B Reasoning 家族。
 
 这 7 项均使用安装所拥有的 Ollama 引擎及经过审核的官方量化标签。
 Nemotron 对应标签为 `nemotron3:33b-q4_K_M`。10 月 11 日起，托管模型库
@@ -465,7 +460,7 @@ Nemotron 对应标签为 `nemotron3:33b-q4_K_M`。10 月 11 日起，托管模�
 保留的引擎支持兼容的 macOS、Windows 和 Linux 安装；每个模型仍需要足够的
 兼容硬件和内存才能运行。
 
-Web 模型库的全部 11 项（包括原有 Qwen／Muse）统一按磁盘空间与下载平台／
+Web 模型库的所有型号（包括原有 Qwen／Muse）统一按磁盘空间与下载平台／
 运行时兼容性检查文件安装资格，不要求下载设备具备运行大模型的内存或显存；
 点击**使用**时再独立检查推理运行时和可用内存／显存。CLI `setup` 的安装计划
 仍会保守检查推理容量。列表仍按总参数规模排列，
@@ -481,13 +476,11 @@ Web 模型库的全部 11 项（包括原有 Qwen／Muse）统一按磁盘空间
 `liquid-agent local-models add` 或本地配置 API 设置，既有私有配置不会被删除。
 明确切换模型会继续同一个对话和科学任务，保留历史、附件及已完成的结果。
 
-10 月的验证使用隔离的下载／登记／协议模拟及浏览器实操，没有在这台电脑上下载
-完整模型权重或进行 GPU 推理。模拟通过不等于真实图像理解、
-长上下文或科研推理验收通过。工作台仍使用文字和图像输入，Omni 模型的音频或
-视频能力不会自动开放为产品工作流。
+请在自己的设备上用有代表性的样例检查图像理解、长对话和工具调用效果。选择 Omni 模型时，工作台同样接受文字和图像输入。
 
-无论最初安装时选择外部 API 还是本地模型，之后都可以在 Web 工作台的模型菜单中
-打开**管理本地模型**。不符合下载条件的模型仍会显示，保持灰色并说明原因。
+### 在工作台下载模型
+
+[安装 LIQUID-Agent](../getting-started/installation.md) 后，在工作台的模型菜单中打开**管理本地模型**，选择要下载的型号。不符合下载条件的模型仍会显示，保持灰色并说明原因。
 模型文件自动存入安装时指定的用户信息总目录下的 `models/` 子目录，不会混入
 科研数据目录。安装不会改变原有云端 key 或当前服务商。
 
@@ -497,24 +490,28 @@ Web 模型库的全部 11 项（包括原有 Qwen／Muse）统一按磁盘空间
 完成时检查文件／清单但不加载模型，显示绿色完成标记；用户明确选择模型后，
 标记在两个界面同步消失，Web 按需启动对应的托管推理运行时。
 
-macOS/Linux 安装脚本支持可选本地模型安装，必须指定源码之外的绝对用户信息目录，模型存于其 `models/` 子目录：
+### 进阶用法 · 从命令行安装
+
+如果自行管理 Python 3.12 和 Node.js 环境，也可以在安装源码时一并安装本地模型。请在解压后的项目文件夹中运行命令，将示例数据目录替换为项目文件夹之外的绝对路径。
+
+macOS 或 Linux 用户运行以下命令。
 
 ```bash
-./scripts/install_liquid_agent_cli.sh --user-data-dir "$HOME/Liquid Agent Data" --with-local-models
+./scripts/install_liquid_agent_cli.sh --user-data-dir "$HOME/LIQUID-Agent-Data" --with-local-models
 ```
 
-Windows 在已激活的 Python 3.12 / Node.js 环境中运行：
+Windows 用户在 PowerShell 中运行以下命令。
 
 ```powershell
-.\scripts\install_liquid_agent_cli.ps1 -UserDataDir "D:\Liquid Agent Data" -WithLocalModels
+.\scripts\install_liquid_agent_cli.ps1 -UserDataDir "D:\LIQUID-Agent-Data" -WithLocalModels
 ```
 
 已安装用户可以先查看不下载权重的硬件计划，再执行安装：
 
 ```bash
 liquid-agent local-models hardware
-liquid-agent local-models setup --models-dir "$HOME/Liquid Agent Data/models" --dry-run
-liquid-agent local-models setup --models-dir "$HOME/Liquid Agent Data/models" --install-runtime
+liquid-agent local-models setup --models-dir "$HOME/LIQUID-Agent-Data/models" --dry-run
+liquid-agent local-models setup --models-dir "$HOME/LIQUID-Agent-Data/models" --install-runtime
 liquid-agent local-models serve
 ```
 
@@ -557,8 +554,8 @@ Muse 保持单独的 64K 配置。这些只是容量估计；在目标设备用�
 把存储位置换成目标设备上的绝对路径：
 
 ```bash
-liquid-agent local-models setup --models-dir "$HOME/Liquid Agent Data/models" --models-list configs/local-models-muse.json --dry-run
-liquid-agent local-models setup --models-dir "$HOME/Liquid Agent Data/models" --models-list configs/local-models-muse.json --install-runtime
+liquid-agent local-models setup --models-dir "$HOME/LIQUID-Agent-Data/models" --models-list configs/local-models-muse.json --dry-run
+liquid-agent local-models setup --models-dir "$HOME/LIQUID-Agent-Data/models" --models-list configs/local-models-muse.json --install-runtime
 liquid-agent local-models serve
 ```
 
@@ -624,8 +621,8 @@ LIQUID-Agent 不会自动更换模型/提供商，也不会额外转发私有材
 连接直接使用已经检查过的私网 IP，保留原 HTTP Host 与 TLS 服务名，避免检查后
 再次解析域名造成绕过。更新或撤销本地认证会中止旧连接；本地配置损坏会明确
 提示修复，不会连带关闭 GPT/Gemini 的选择入口。
-Web API 在执行前拒绝外站来源和伪造域名。公开门户不会探测本地 API；**Try it**
-直接打开安装文档。托管 HF 服务拒绝网页直接调用。这些保护不代替用户认证，请保持应用绑定本机；
+Web API 在执行前拒绝外站来源和伪造域名；只读健康端点报告本地服务状态，不执行分析。
+托管 HF 服务拒绝网页直接调用。这些保护不代替用户认证，请保持应用绑定本机；
 局域网推理服务器仍需单独配置访问控制。
 如需要严格离线，应先下载依赖和模型，再限制系统出站网络并观察实际流量。
 仅凭框架的离线设置不能声称绝对不会上传。

@@ -4,13 +4,13 @@
 
 # Liquid Agent Capability Atlas
 
-A gallery of the main interactions: start a conversation, inspect local data, review a plan, run an authorized task and work with the evidence it produces. The primary interactions and entered requests use English; focused language checks also show the optional Chinese interface. This documentation page supports the Docs language switch. Click a screenshot to inspect its full image.
+Follow a question from the first conversation to the local data, plan and results. Most screenshots use English. A few show the optional Chinese interface. Click any screenshot to see it at full size.
 
-**Prepared for the 3 October 2026 major upgrade.** Current-interface captures: **3–4 October 2026, Europe/Paris**.
+These screenshots show the workbench on **3–4 October 2026**. Some controls may look different in later versions.
 
 [Download the bilingual PDF — complete English edition, then complete Chinese edition](../assets/capability-atlas-2026-10-03/liquid-agent-capability-atlas-2026-10-03.pdf)
 
-Actual application interaction captures from an isolated local workspace. Newly executed scientific examples use explicitly synthetic inputs; no mocked product responses. Individual captions distinguish drafts, plans, active turns and completed results. These captures do not claim that every algorithm, model, device or clinical assay was retested. Real history, including earlier unsuccessful attempts, is retained; a completed-result caption refers to the displayed completed output.
+The screenshots show a separate example workspace. New scientific examples use synthetic inputs. Captions distinguish drafts, plans, active requests and completed results. Earlier unsuccessful attempts remain visible in the history. These examples illustrate the interface and do not establish scientific or clinical performance.
 
 
 ## 01. Your research workspace
@@ -352,7 +352,7 @@ The portal stays English-only. This optional Docs translation does not rewrite p
 
 Learn distilled a non-sensitive, invented workflow note into Liquid-biopsy source notes. The readable note preserves its source and can inform later reasoning while the existing RNA report stays available.
 
-Reference learning adds guidance, not a scientific execution engine or evidence of clinical validity. The two added notes belong only to the disposable acceptance workspace.
+Reference learning adds guidance. It does not install a scientific tool or establish clinical validity. The two notes shown here belong to this example workspace.
 
 ## A map of the research capabilities
 
@@ -382,13 +382,13 @@ Continue with the [workbench guide](web-ui.md), [real cfRNA walkthrough](workspa
 
 # Liquid Agent 能力图谱
 
-本图库展示主要交互：开始对话、检查本地数据、审阅计划、执行已授权任务，以及基于产物继续研究。主要交互与输入请求使用英文；聚焦的语言检查也展示可选中文界面。说明文字随 Docs 的英语/中文切换。点击截图可查看完整图像。
+跟随一个研究问题，从开始对话、检查本地数据、审阅计划，一直到执行任务和查看结果。截图以英文为主，部分展示中文界面。点击任意截图即可查看大图。
 
-**针对 2026 年 10 月 3 日大更新制作。** 当前界面截图取得于 **2026 年 10 月 3–4 日，Europe/Paris**。
+截图展示 **2026 年 10 月 3 至 4 日**的工作台。后续版本的部分控件可能有所变化。
 
 [下载双语 PDF — 先完整英文版，再完整中文版](../assets/capability-atlas-2026-10-03/liquid-agent-capability-atlas-2026-10-03.pdf)
 
-在隔离本地工作台取得的真实程序交互截图；新执行的科学示例使用明确声明的合成输入，不伪造产品响应。各图分别标明草稿、计划、活动请求和已完成结果，不声称本轮重新验收每个算法、模型、设备或临床检测。真实历史（包括先前未成功的尝试）仍保留；已完成结果的说明指向画面中展示的正式完成产物。
+截图来自独立的示例工作区。新运行的科学示例使用合成输入。图注区分草稿、计划、进行中的请求和已完成结果。历史记录中也能看到之前未成功的尝试。这些示例用于演示操作，不能证明科研表现或临床有效性。
 
 
 ## 01. 研究工作台
@@ -730,7 +730,7 @@ Docs 语言控件打开同一高级方法路径的中文版，同时翻译文章
 
 Learn 将不含敏感信息的虚构流程说明提炼为 Liquid-biopsy source notes。可阅读备注保留来源，能支持后续推理，同时已有 RNA 报告仍可查看。
 
-参考学习增加指导，不会安装科学执行引擎或建立临床有效性。新增的两条备注仅属于可清理的验收工作区。
+参考学习会增加指导信息，不会安装科研工具，也不能证明临床有效性。图中新增的两条备注仅属于该示例工作区。
 
 ## 研究能力范围图
 

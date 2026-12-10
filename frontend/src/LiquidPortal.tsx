@@ -117,15 +117,17 @@ function PortalFooter() {
       {FOOTER_GROUPS.map(group => <nav key={group.title} aria-label={t("{0} links", { 0: t(group.title) })}>
         <h2>{t(group.title)}</h2>
         {group.links.map(link => <a key={link.label} href={docsHref(link.path)}>{t(link.label)}</a>)}
-        {group.title === "Resources" && <a href="https://github.com/LCRC-AI/liquid-agent-wiki" target="_blank" rel="noreferrer">{t("Public repository")}</a>}
+        {group.title === "Resources" && <a href="https://github.com/LCRC-AI/liquid-agent-release" target="_blank" rel="noreferrer">{t("Source on GitHub")}</a>}
       </nav>)}
     </div>
     <div className="liquid-footer-bottom">
       <div className="liquid-footer-copyright">
         <span>© {new Date().getFullYear()} <LiquidWordmark />.</span>
         <span>{t("For liquid-biopsy research.")}</span>
+        <a href="https://github.com/LCRC-AI/liquid-agent-release/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">V0.2 code · GPL-3.0-only</a>
       </div>
       <div className="liquid-footer-legal" role="group" aria-label={t("Terms and licensing references")}>
+        <span>Early-access programme</span>
         <a className="portal-footer-terms" href={docsHref("release-terms/")}>{t("Terms of Use & Licensing")}</a>
       </div>
     </div>

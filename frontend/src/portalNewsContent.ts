@@ -8,21 +8,22 @@ export type PortalNewsItem = {
   illustration?: string;
   introduction: string[];
   sections: { heading: string; paragraphs: string[] }[];
-  resources?: { label: string; href: string }[];
+  resources: { label: string; href: string }[];
 };
 
 export const portalNews: PortalNewsItem[] = [
   {
     slug: "introducing-liquid-agent-v0-2",
     title: "LIQUID-Agent V0.2: Research that carries forward",
-    summary: "Research that carries forward: lasting memory, local behavior learning, broader analysis and clearer ways to explore the evidence.",
+    summary: "V0.2 brings the source code to GitHub, remembers research decisions across conversations and opens up more ways to explore the evidence.",
     subtitle: "More continuity. More ways to follow the evidence.",
     date: "2026-10-29",
     dateLabel: "29 October 2026",
     illustration: "./assets/portal/news/v02-test-tube-rack.png",
     introduction: [
       "Good research rarely fits into a single conversation. A question becomes a plan; a result raises another question. Along the way, there are choices worth remembering, corrections worth learning from and evidence that deserves a closer look.",
-      "Today, we’re introducing LIQUID-Agent V0.2. This release brings longer-lasting research context, local behavior learning and a broader set of liquid-biopsy analyses into the same workspace. It also makes everyday work more fluid, from choosing a model to questioning a figure and saving a publication image. The purpose stays the same: help researchers follow the molecular signals of cancer with their evidence in view.",
+      "With LIQUID-Agent V0.2, we’re opening the source code on GitHub. You can download the project as a ZIP and follow the installation guide to run it on your own computer.",
+      "This release brings longer-lasting research context, local behavior learning and a broader set of liquid-biopsy analyses into the same workspace. It also makes everyday work more fluid, from choosing a model to questioning a figure and saving a publication image. The purpose stays the same: help researchers follow the molecular signals of cancer with their evidence in view.",
     ],
     sections: [
       {
@@ -81,8 +82,16 @@ export const portalNews: PortalNewsItem[] = [
           "The Docs bring these capabilities together with English and Simplified Chinese guides, a visual capability gallery and a bibliography with bilingual paper summaries. The portal stays concise; the detail is there when you need it. We’re excited to see the questions researchers bring to V0.2, and to keep improving the workspace through the experience of using it.",
         ],
       },
+      {
+        heading: "Get the source code",
+        paragraphs: [
+          "The project code is available under the GNU General Public License version 3 only (GPL-3.0-only). Third-party software, models and data retain their own terms. The early-access agreement applies to the separate testing programme.",
+        ],
+      },
     ],
     resources: [
+      { label: "Download source", href: "https://github.com/LCRC-AI/liquid-agent-release/archive/refs/heads/main.zip" },
+      { label: "Installation guide", href: "./docs/en/getting-started/installation/" },
       { label: "Explore the workspace", href: "#/explore" },
       { label: "What’s included", href: "./docs/en/reference/capability-status/" },
       { label: "Read the guides", href: "./docs/en/" },
@@ -128,6 +137,9 @@ export const portalNews: PortalNewsItem[] = [
           "This first release begins with limited early access. We invite researchers to explore the workspace and share feedback on its usefulness, clarity and scientific fit. The Docs explain how to get started, and Try it takes you to the early-access information and application.",
         ],
       },
+    ],
+    resources: [
+      { label: "Install the current version", href: "./docs/en/getting-started/installation/" },
     ],
   },
 ];

@@ -18,7 +18,7 @@ The [GSE174302 illustrated walkthrough](workspace-walkthrough.md) is the current
 
 ## Prepare Reproducible Examples
 
-From a development checkout, in the Python environment used by Liquid Agent:
+From a source installation, run the example generator in the Python environment used by Liquid Agent:
 
 ```bash
 python scripts/create_user_examples.py /tmp/liquid-tutorial-inputs
@@ -139,9 +139,7 @@ rerun and a fresh output directory.
 
 ## Other Assays and Shared Guidance
 
-The automated CLI acceptance also executes small-RNA QC/contrast, CTC
-enumeration, EV cargo, metabolite abundance and beta-matrix QC. Each creates real
-tables, figures and a Markdown report. The [skill catalog](../reference/skill-catalog.md)
+You can also practise small-RNA QC and comparisons, CTC enumeration, EV cargo, metabolite abundance and beta-matrix QC with these inputs. Review the tables, figures and Markdown report for each run. The [skill catalog](../reference/skill-catalog.md)
 provides a question for every specialist and shared method, including raw reads,
 genomic tracks, encoding, fragmentomics, variants, copy number, methylation,
 cohort design, reporting and literature review. Loading a skill tests discovery
@@ -157,9 +155,6 @@ must not send study identifiers or claim that an abstract is a full-text review.
 Use **Stop** to interrupt the active task, not to close the server. A stopped run
 may retain completed checkpoints; its interrupted output is not evidence of a
 successful completion. Ask what completed before deciding whether to continue.
-The stop/recovery and conversation-deletion contracts are exercised by automated
-runtime/API tests; this tutorial does not claim a new long-running Web stop test
-for every assay.
 
 Deleting a conversation moves its owned results, plans and checkpoints with it
 to Trash. Reattaching the original source in a new conversation must not adopt
@@ -171,26 +166,13 @@ selector. Colours do not change scientific figures or analysis choices. On a
 narrow screen, scroll to Results and scroll wide tables horizontally within the
 report. The image should remain within the panel.
 
-
-
-For automated replay, use two new folders and inspect the generated receipt:
-
-```bash
-python scripts/create_user_examples.py /tmp/assay-acceptance-inputs
-python scripts/acceptance_assay_cli.py /tmp/assay-acceptance-inputs /tmp/assay-acceptance-outputs
-```
-
-This replay uses no LLM, verifies all maintained skill packages load, runs the
-ten explicit assay operations, checks PNG integrity and input SHA-256 stability,
-and writes `acceptance.json`. It refuses to overwrite an existing output folder.
-
 ## Current interface examples
 
 The scientific figures above remain evidence of their dated runs. For the current compact sidebar, task indicators, reviewed skill cards and image composer, use the [workspace walkthrough](workspace-walkthrough.md). Its screenshots document the 14 September real OpenAI/GSE174302 workflow (with later branding updates); they are not fixture conversation screenshots.
 
 ## Scope of these tutorials
 
-The synthetic tutorials and dated public-cohort examples below retain their original scope. They do not establish full acceptance of all upgraded methods. For the current 44-skill library and fourteen experimental method routes, use the [configured-method guide](../guides/upgraded-methods.md) and [scoped validation reference](../reference/research-validation.md).
+Each example illustrates the stated inputs and method. For the current 44-skill library and fourteen experimental method routes, use the [configured-method guide](../guides/upgraded-methods.md) and [scoped validation reference](../reference/research-validation.md).
 
 Configuration/readiness checks and actual scientific execution are separate. When a result is already completed and current, read its registered tables/report rather than rerun because `ready=false`. For longitudinal examples, inspect unavailable visits and assay/threshold changes, not only rows with a measured VAF.
 
@@ -212,7 +194,7 @@ Configuration/readiness checks and actual scientific execution are separate. Whe
 
 ## 准备可复现示例
 
-在开发检出目录、Liquid Agent 所用 Python 环境中执行：
+在解压后的源码文件夹中，使用 Liquid Agent 的 Python 环境运行示例生成脚本。
 
 ```bash
 python scripts/create_user_examples.py /tmp/liquid-tutorial-inputs
@@ -289,28 +271,17 @@ liquid-agent assay /tmp/liquid-tutorial-inputs/plasma-proteomics/input.assay.jso
 
 ## 其他检测类型与共享指导
 
-自动化 CLI 验收还执行小 RNA QC/对比、CTC 计数、EV 载荷、代谢物丰度和 beta 矩阵 QC。每项都创建真实表格、图形和 Markdown 报告。[Skill 目录](../reference/skill-catalog.md) 为每个专家和共享方法提供问题，涵盖原始 reads、基因组轨道、编码、片段组学、变异、拷贝数、甲基化、队列设计、报告和文献审阅。加载 skill 测试的是发现与内容可用性，不证明引擎已实现或已验证。
+还可以使用这些输入练习小 RNA 质控与比较、CTC 计数、EV 载荷、代谢物丰度和 beta 矩阵质控。每次运行后请查看表格、图形和 Markdown 报告。[Skill 目录](../reference/skill-catalog.md) 为每个专家和共享方法提供问题，涵盖原始 reads、基因组轨道、编码、片段组学、变异、拷贝数、甲基化、队列设计、报告和文献审阅。加载 skill 测试的是发现与内容可用性，不证明引擎已实现或已验证。
 
 例如，“没有参考基因组能否编码这些区间？”应引发前提条件讨论，而不是执行下一条不相关计划步骤。“检索近期公开 cfRNA 方法”可调用公开文献检索，但不能发送研究标识符，也不能声称摘要阅读等于全文审阅。
 
 ## 审阅、中断与重新开始
 
-使用 **Stop** 中断当前任务，而不是关闭服务器。停止的运行可能保留已完成检查点；被中断的输出不能证明成功完成。决定继续前，先询问已完成什么。停止/恢复和对话删除契约由自动化运行时/API 测试覆盖；本教程不声称为每种检测类型新增长时间 Web 停止测试。
+使用 **Stop** 中断当前任务，而不是关闭服务器。停止的运行可能保留已完成检查点；被中断的输出不能证明成功完成。决定继续前，先询问已完成什么。
 
 删除对话会将其自有结果、计划和检查点一起移入回收站。在新对话中重新添加原始数据源，不得接管这些旧结果。恢复旧对话是独立、显式的操作。绝不要仅为开始新对话而删除源输入。
 
 在颜色选择器中选择 **Soft sage**、**Soft rose**、**Light blue** 或 **Warm stone**。颜色不改变科学图形或分析选择。窄屏上滚动到 Results，并在报告内横向滚动宽表格。图像应保持在面板内部。
-
-
-
-自动重放使用两个新文件夹，并检查生成的凭据：
-
-```bash
-python scripts/create_user_examples.py /tmp/assay-acceptance-inputs
-python scripts/acceptance_assay_cli.py /tmp/assay-acceptance-inputs /tmp/assay-acceptance-outputs
-```
-
-此重放不使用 LLM，验证全部维护中的 skill 包可加载，运行十项显式检测操作，检查 PNG 完整性和输入 SHA-256 稳定性，并写入 `acceptance.json`。它拒绝覆盖已有输出文件夹。
 
 ## 当前界面的操作示例
 
@@ -318,6 +289,6 @@ python scripts/acceptance_assay_cli.py /tmp/assay-acceptance-inputs /tmp/assay-a
 
 ## 教程证据范围
 
-以下合成教程与带日期的公开队列示例保留原范围，不代表所有升级方法均已完整验收。当前 44 技能库和 14 个实验性方法路径见[配置方法指南](../guides/upgraded-methods.md)及[限定验证参考](../reference/research-validation.md)。
+每个示例的结果仅适用于所列输入和方法。当前 44 技能库和 14 个实验性方法路径见[配置方法指南](../guides/upgraded-methods.md)及[限定验证参考](../reference/research-validation.md)。
 
 配置/就绪检查与实际科学执行是两回事。结果已完成且仍有效时，应读取注册表格/报告，不因 `ready=false` 重跑。纵向示例应检查不可评估访视及检测版本/阈值变化，而不只看有 VAF 的行。

@@ -4,33 +4,58 @@
 
 # Installation
 
+<a id="packaged-installers-and-open-source"></a>
+
+Download V0.2 and follow the steps below for Mac, Windows or Linux. You can start without joining the waitlist.
+
+[Download source ZIP](https://github.com/LCRC-AI/liquid-agent-release/archive/refs/heads/main.zip){ .md-button .md-button--primary }
+
+Interested in early testing? Read the [Terms of Use](../release-terms.md) for the early-access programme and apply below.
+
 [Join the Waitlist](https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=as2-rtQxAUuVzoJ0r-hT2crr7c84XABNtm_gHP1xL7VUN0owN1JPSFlaRzlCWVlCME1IMTNKWFlENC4u){ .md-button .md-button--primary target="_blank" rel="noopener noreferrer" }
 
-After your early-access application is approved, download and extract the package
-provided in your invitation, or clone it using the access details supplied to you.
-Keep this folder after the first installation; the launcher uses its code until
-the first successful update moves the application into managed versions.
-Python 3.11+ (3.12 recommended) and Node.js/npm must already be installed.
-The installer does **not** install Python or Node.
+The project code uses [GNU GPL version 3 only (GPL-3.0-only)](https://github.com/LCRC-AI/liquid-agent-release/blob/main/LICENSE). [Third-party software, models and data](https://github.com/LCRC-AI/liquid-agent-release/blob/main/THIRD_PARTY.md) retain their own terms.
 
-## Packaged installers and open source { #packaged-installers-and-open-source }
+The first setup needs an internet connection. You can open the workbench before choosing a model or entering an API key. Allow the setup window to finish downloading the tools and building the interface.
 
-Packaged installers for LIQUID-Agent are available from the download page below.
-After the testing phase is complete, we will make the software open source.
-The open-source version will receive project updates sooner than packaged releases.
+## Download and install
 
-[Download installer](https://huggingface.co/datasets/LCRC-AI/liquid-agent){ .md-button .md-button--primary target="_blank" rel="noopener noreferrer" }
+1. Use the ZIP above, or open the [project on GitHub](https://github.com/LCRC-AI/liquid-agent-release) and choose **Code → Download ZIP**.
+2. Extract the ZIP. Move the whole extracted folder to a permanent location such as Documents. Open the folder containing `README.md`. Keep this folder in place after installation.
+3. Follow the row for your computer.
 
-The guide below covers installation from source for the open-source version.
-During testing, use the source package or repository access provided to you.
+| Computer | First time | Next time |
+| --- | --- | --- |
+| Mac | Double-click `install_liquid_agent.command`. A Terminal window opens. | Double-click `start_liquid_web.command`. |
+| Windows | Right-click the ZIP and choose **Extract All** if you have not done so. Double-click `install_liquid_agent_windows.cmd` in the extracted folder. | Double-click `start_liquid_web_windows.cmd`. |
+| Linux | Open a terminal in the extracted folder and run `bash install_liquid_agent_linux.sh`. | Open a new terminal and enter `liquid-agent`. |
 
-## One-command installation
+When asked to continue, type `y` and press **Enter**. Guided setup prepares Python, Node.js, the application and its local documentation. For personal storage, press **Enter** to accept the suggested folder, or enter a separate location. Keep this folder outside the source folder and separate from the research data you will analyse. It holds settings, credentials, history and any models you choose to download later.
 
-Open a terminal in the extracted repository. If you use conda or a virtualenv,
-activate the environment you want **before** running the installer. All application
-Python dependencies are installed with that interpreter. Without an activated
-environment, the installer uses the Python on your PATH. It does not switch to a
-different application environment or bypass an OS-managed Python's protections.
+The suggested first-time folder is `~/LIQUID-Agent-Data` on Mac and Linux or `%USERPROFILE%\LIQUID-Agent-Data` on Windows. Downloaded tools live separately in `~/.local/share/liquid-agent/runtime` or `%LOCALAPPDATA%\liquidbiopsy_agent\runtime`. A normal uninstall leaves these tools in place.
+
+### How to tell it worked
+
+A browser window should open on your computer with the LIQUID-Agent workbench in English. Keep the terminal window open while you work. If the browser stays closed, copy the full local address printed in the terminal into your browser, including the port number.
+
+On an empty conversation, **Portal guide** opens this installation article on the same computer, even offline. Choose [a cloud provider](../guides/openai-configuration.md) or [a local model](../guides/local-models.md) when you are ready to chat. Then follow [Your first analysis](quickstart.md). To stop the local service, return to the terminal and press **Ctrl+C**.
+
+### If setup stops
+
+- **Cannot find the file.** Open the extracted folder, including the inner folder if there is one. Windows may hide the final `.cmd`. Look for the matching name and the Windows command script file type.
+- **Mac reports a permission problem.** Check that the files came from the project repository. Open Terminal, type `cd` followed by a space, drag the extracted folder into Terminal and press Return. Run `bash install_liquid_agent.command`. If your institution restricts running scripts, ask your IT team for approval.
+- **Download interrupted.** Restore the connection, reopen the same installation file and select the same personal storage location. If it stops again, save the last error shown in the window. Remove keys and private paths before sharing it.
+- **The command opens a different version.** Use the start file in the extracted folder. In a new terminal, `liquid-agent --version` should print `0.2.0` for this release. On macOS or Linux, `command -v liquid-agent` shows which copy is active. On Windows, use `where.exe liquid-agent`.
+
+### Moving from an earlier version
+
+If you used a **V0.1 desktop application**, close it and back up its data and settings before installing from source. On Mac, keep the existing `/Applications/LIQUID-Agent/Data` and `Temp` folders. Choose a separate folder for the new setup. Existing desktop settings, keys, conversations and model registrations may need separate migration. Keep the old installation until you have checked access to everything you need. You can attach your original research folders from the new workbench.
+
+If you already **installed from source**, see the update instructions below. To repeat guided setup, use the same source folder, the same managed Python environment and the original personal storage folder.
+
+## Install with your own Python environment
+
+Use this route if you already manage Python and Node.js. Install Python 3.11 or later (3.12 recommended) and Node.js with npm. Activate your chosen virtual environment or conda environment before running a command below. The explicit data-folder argument selects this installation route. It uses your selected interpreter and its Python packages.
 
 macOS (Terminal or Finder):
 
@@ -50,50 +75,28 @@ Windows (PowerShell or Command Prompt):
 .\install_liquid_agent_windows.cmd -UserDataDir "D:\Liquid Agent Data"
 ```
 
-The Windows file applies a process-only PowerShell execution-policy override and
-delegates to the Windows installer. The Linux and macOS files only invoke the
-POSIX installer; Windows-specific command and PATH handling stays in the shared
-Python installer's Windows branches.
-The user data directory is required in both cloud and local modes. Choose a
-dedicated folder outside the repository. If you omit the path while running it
-in a terminal, the same installer asks you to enter one. The installer creates separate `credentials/`, `memory/`,
-`skills/`, `tasks/`, and `models/` folders there. It remembers the selected path
-in each launch command. Upgrading the application does not replace this data.
-For an explicit interpreter, use `LIQUID_AGENT_PYTHON=/absolute/path/to/python` on
-macOS/Linux, or `-Python C:\path\to\python.exe` in PowerShell. Advanced conda users can
-set `LIQUID_AGENT_ENV` to an existing named environment.
+Use an absolute data path. The installer builds the Web interface and bilingual docs, creates the private storage folders, and registers launch commands. For an explicit interpreter, set `LIQUID_AGENT_PYTHON` to its absolute path, use `-Python` on Windows, or set `LIQUID_AGENT_ENV` to an existing conda environment. Keep that environment available.
 
-The installer installs Python dependencies, builds the Web interface and bilingual
-docs, creates private user directories, and registers launch commands. Open a new
-terminal after installation. The commands remember the installation interpreter;
-conda installations automatically enter the captured environment by its prefix.
-A renamed/deleted environment requires reinstalling the launch commands.
+Open a **new terminal** after installation.
 
 ```bash
-liquid-agent       # Web workspace
-liquid-agent cli   # Terminal interface
-liq                # Short alias for Web
-liquid-agent wiki  # Project homepage and documentation
+liquid-agent              # Open the workbench
+liquid-agent --version    # Print the installed version
+liquid-agent cli          # Open the interactive terminal
+liquid-agent wiki         # Visit the project website
 ```
 
-`liquid-agent web` and `liquid-agent client` also open `/#/agent`. The public
-homepage's **Try it** opens this installation guide directly and does not check
-for or launch a local workspace. To enter an installed workspace, use the URL
-printed by the launcher. For a custom port, use `liquid-agent wiki --port YOUR_PORT`
-or the running service's URL.
+`liq`, `liquid-agent web` and `liquid-agent client` also open the workspace. To select a port, use `liquid-agent web --port YOUR_PORT`.
 
 ## OpenAI conversation runtime
 
-The OpenAI conversation route requires a compatible Codex runtime in addition to the application and your configured OpenAI API key. Make `codex` available on `PATH`, or set `LIQUID_AGENT_CODEX_BIN` to its absolute executable path. On macOS, the application can also discover a compatible bundled desktop runtime.
-
-This integration has been exercised with `0.153.0-alpha.5`. Use the runtime version supplied or recommended with your application package; check compatibility before independently updating it. A missing runtime or incompatible protocol is reported as a setup error. A ChatGPT subscription login is not a substitute for the configured API key.
+For OpenAI conversations, enter your OpenAI API key in **Manage keys**. Guided setup prepares the Codex runtime. If you manage your own environment, make a compatible `codex` executable available on `PATH` or set `LIQUID_AGENT_CODEX_BIN` to its absolute path. Reopen the workspace after changing the runtime. ChatGPT subscription sign-in and API access are configured separately.
 
 Gemini and local-model profiles use their own configured provider routes. Switching a provider retains the same conversation and completed results while keeping each provider's privacy and protocol requirements. See [cloud configuration](../guides/openai-configuration.md) and [local models](../guides/local-models.md).
 
 ## Optional local model installation
 
-Omit `local` to install for cloud LLM use. No model menu or weight download is
-started. To install a local model, use the same selected user data directory.
+In the workbench, open **Manage local models** to choose a model. The guided setup leaves model downloads to you. For the command-line alternative with your own Python environment, use the same personal data directory.
 Models are placed in its `models/` child:
 
 ```bash
@@ -126,9 +129,10 @@ guarantee that the model will load or support the full scientific tool catalog o
 every 8 GiB device. Reduce other memory use and choose a larger context when the
 complete Web conversation does not fit.
 
-The Web library offers 19 local models. Qwen and Muse remain available alongside
-additional small and medium options. Existing profiles and keys are preserved.
-See [local model choices and hardware requirements](../guides/local-models.md#november-local-models). A successful installation
+Text-only Qwen3 GGUF choices have been removed. Eligible candidates include
+Qwen3.5 4B/9B, Qwen3.8 27B and Muse Glimmer 30B, based on their official model
+cards and subject to capacity checks. Existing profiles and keys are preserved.
+See [Local Language Models](../guides/local-models.md). A successful installation
 probe does not establish scientific accuracy or long-task reliability.
 
 Local installation preserves cloud keys and model pins. Switch between cloud and
@@ -183,30 +187,14 @@ required user data directory must first rerun the installer with
 
 ## Safe uninstall
 
-Close the Web workspace first; its owned Ollama server exits with it. If the
-model server was started without Web, stop it with Ctrl+C. Before the first
-update, run the uninstaller from the same checkout and Python environment used
-for installation. After an update, use `liquid-agent uninstall` so the active
-managed version handles removal. Preview the exact paths before removing anything:
+Close the workbench. In a new terminal, preview the changes and review the listed locations. Run the second command only if the preview matches the installation you want to remove.
 
 ```bash
-bash scripts/uninstall_liquid_agent_cli.sh --dry-run --purge-private --purge-models
-bash scripts/uninstall_liquid_agent_cli.sh --yes --purge-private --purge-models
+liquid-agent uninstall --dry-run
+liquid-agent uninstall --yes
 ```
 
-For a managed installation, use:
-
-```bash
-liquid-agent uninstall --dry-run --purge-private --purge-models
-liquid-agent uninstall --yes --purge-private --purge-models
-```
-
-Windows PowerShell:
-
-```powershell
-.\scripts\uninstall_liquid_agent_cli.ps1 -DryRun -PurgePrivate -PurgeModels
-.\scripts\uninstall_liquid_agent_cli.ps1 -Yes -PurgePrivate -PurgeModels
-```
+This default keeps your personal information and models. Back up anything you need before requesting deletion of personal storage.
 
 Without the purge flags, uninstall removes the active Python package, any
 previous editable package retained for rollback, managed application versions,
@@ -297,26 +285,58 @@ The `local` extra supports language-model deployment; it does not install every 
 
 # 安装（中文）
 
+<a id="packaged-installers-and-open-source"></a>
+
+下载 V0.2 后，按照下方对应 Mac、Windows 或 Linux 的步骤安装。安装源码版无需加入候补名单。
+
+[下载源码 ZIP](https://github.com/LCRC-AI/liquid-agent-release/archive/refs/heads/main.zip){ .md-button .md-button--primary }
+
+如果想参加早期试用，请阅读该计划的[使用条款](../release-terms.md)，再通过下方按钮申请。
+
 [Join the Waitlist](https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=as2-rtQxAUuVzoJ0r-hT2crr7c84XABNtm_gHP1xL7VUN0owN1JPSFlaRzlCWVlCME1IMTNKWFlENC4u){ .md-button .md-button--primary target="_blank" rel="noopener noreferrer" }
 
-早鸟体验申请获批后，请下载并解压邀请中提供的软件包，或使用邀请中提供的访问信息克隆代码。
-安装后保留代码目录，启动命令依赖该目录。前提是本机已安装 Python 3.11+（建议 3.12）
-及 Node.js/npm；安装器**不会连带安装 Python 或 Node**。
+项目自有代码采用 [GNU GPL 第 3 版（仅此版本，GPL-3.0-only）](https://github.com/LCRC-AI/liquid-agent-release/blob/main/LICENSE)。[第三方软件、模型和数据](https://github.com/LCRC-AI/liquid-agent-release/blob/main/THIRD_PARTY.md)仍适用各自的条款。
 
-## 安装包分发与开源计划 { #packaged-installers-and-open-source }
+首次安装请保持联网。你可以先打开工作台，之后再选择模型、配置密钥。安装时出现的文字窗口会显示下载和准备进度，请等它运行完成。
 
-LIQUID-Agent 打包好的安装包已在下方下载页面提供。
-测试阶段结束后，我们会将本软件开源。开源版本会比安装包版本更及时地获得项目更新。
+## 下载与安装
 
-[下载 安装包](https://huggingface.co/datasets/LCRC-AI/liquid-agent){ .md-button .md-button--primary target="_blank" rel="noopener noreferrer" }
+1. 使用上方按钮下载 ZIP，或打开 [GitHub 项目页](https://github.com/LCRC-AI/liquid-agent-release)，点击绿色的 **Code**，选择 **Download ZIP**。
+2. 解压 ZIP，把整个文件夹移到方便长期保存的位置，例如“文稿”或“文档”。打开后应能看到 `README.md`。安装后请保留这个文件夹和原来的位置。
+3. 按下表找到你的系统，打开对应文件。
 
-以下内容是开源版本的源码安装教程。测试阶段请使用向你提供的源码包或代码仓库访问权限。
+| 电脑 | 第一次安装 | 以后打开工作台 |
+| --- | --- | --- |
+| Mac | 双击 `install_liquid_agent.command`，系统会打开“终端”窗口。 | 双击 `start_liquid_web.command`。 |
+| Windows | 右键点击 ZIP，选择“全部解压”。在解压后的文件夹里双击 `install_liquid_agent_windows.cmd`。 | 双击 `start_liquid_web_windows.cmd`。 |
+| Linux | 在解压目录打开终端，运行 `bash install_liquid_agent_linux.sh`。 | 在新终端输入 `liquid-agent`。 |
 
-## 一条命令安装
+看到下载确认提示时，输入 `y` 并按回车。引导程序会准备 Python、Node.js、工作台和本地文档。询问个人数据目录时，直接按**回车**即可使用建议位置，也可以另选文件夹。这里会保存设置、凭据、对话记录和以后下载的模型。请将它放在程序文件夹之外，与要分析的研究数据分开。
 
-在项目目录打开终端。如果使用 conda 或 virtualenv，先激活想用的环境。
-所有应用 Python 依赖装入该解释器；未激活时用 PATH 中的 Python。
-不会自动切换到其他应用环境，也不会绕过系统 Python 的写保护。
+首次安装时，Mac 和 Linux 建议使用 `~/LIQUID-Agent-Data`，Windows 建议使用 `%USERPROFILE%\LIQUID-Agent-Data`。下载的工具单独保存在 `~/.local/share/liquid-agent/runtime` 或 Windows 的 `%LOCALAPPDATA%\liquidbiopsy_agent\runtime` 中。常规卸载会保留这些工具。
+
+### 如何确认安装成功
+
+浏览器会打开本机的 LIQUID-Agent 工作台，默认显示英文。使用期间请保持终端窗口开启。如果浏览器没有自动打开，把终端里显示的完整本地地址复制到浏览器地址栏，包括末尾的端口号。
+
+在工作台左上方的语言菜单中选择**简体中文**。空白对话页上的**使用指南**（英文界面为 **Portal guide**）可以离线打开本篇文章。准备开始对话时，先配置[在线模型](../guides/openai-configuration.md)或[本地模型](../guides/local-models.md)，再跟着[第一次分析](quickstart.md)操作。要停止服务，回到终端按 **Ctrl+C**。
+
+### 遇到问题时
+
+- **找不到安装文件**。确认已经解压。如果里面还有一层文件夹，继续打开。Windows 可能隐藏末尾的 `.cmd`，可按文件名和“Windows 命令脚本”类型查找。
+- **Mac 提示权限不足**。先确认文件来自本项目。在“终端”输入 `cd` 和一个空格，将解压后的文件夹拖进窗口，按回车。然后输入 `bash install_liquid_agent.command` 并按回车。机构管理的电脑如有限制，请联系本单位 IT 人员。
+- **下载中断**。恢复网络后重新打开原安装文件，选择同一个个人数据目录。若仍然失败，请保留窗口末尾的报错，分享前隐去密钥和私人路径。
+- **打开了其他版本**。使用解压目录里的启动文件。在新终端输入 `liquid-agent --version`，本版应显示 `0.2.0`。Mac 和 Linux 可用 `command -v liquid-agent` 查看命令位置，Windows 可用 `where.exe liquid-agent`。
+
+### 已经安装过旧版
+
+如果之前使用 **V0.1 桌面安装包**，先退出旧程序，备份数据和设置。Mac 用户请保留原来的 `/Applications/LIQUID-Agent/Data` 和 `Temp`。新版本安装时另选一个独立目录。旧版设置、密钥、对话和模型登记可能需要单独迁移。确认需要的内容都能使用后，再处理旧版本。原始研究文件夹可以在新工作台中重新添加。
+
+如果之前已经**从源码安装**，请参阅下方的更新说明。如需重复运行引导安装，请使用原来的源码目录、引导程序准备的 Python 环境和原个人数据目录。
+
+## 使用已有的 Python 环境安装
+
+如果你已经自行管理 Python 和 Node.js，可使用下列命令。先准备 Python 3.11 或更高版本（推荐 3.12）以及带 npm 的 Node.js，再激活想使用的虚拟环境或 conda 环境。显式传入数据目录后，程序会使用你选择的解释器安装依赖。
 
 macOS（终端或 Finder）：
 
@@ -336,42 +356,28 @@ Windows（PowerShell 或命令提示符）：
 .\install_liquid_agent_windows.cmd -UserDataDir "D:\Liquid Agent Data"
 ```
 
-Windows 文件仅在本次 PowerShell 进程中绕过执行策略，并调用 Windows 安装入口。
-Linux 与 macOS 文件只调用 POSIX 安装入口；Windows 专用的命令和 PATH 处理
-仍限定在共用 Python 安装器的 Windows 分支。
-在线与本地模型安装都必须明确选择独立于项目源码的用户信息目录。在终端运行时
-若未传参数，同一个安装器会询问绝对路径。安装器在所选目录下分别创建 `credentials/`、
-`memory/`、`skills/`、`tasks/`、`models/`，更新应用时继续使用此目录。
-显式解释器可在 macOS/Linux 设置 `LIQUID_AGENT_PYTHON=/absolute/path/to/python`，
-PowerShell 使用 `-Python C:\path\to\python.exe`；高级 conda 用户可用
-`LIQUID_AGENT_ENV` 指定已经存在的命名环境。
+数据目录请填写绝对路径。安装过程会构建工作台和双语文档、创建个人目录并注册启动命令。可通过 `LIQUID_AGENT_PYTHON` 指定解释器绝对路径，在 Windows 上也可以使用 `-Python`。已有 conda 环境可通过 `LIQUID_AGENT_ENV` 指定。安装后请保留对应环境。
 
-安装会配置 Python 依赖、构建 Web 与双语文档、创建私有用户目录并注册启动命令。
-安装后打开新终端。命令保存安装解释器，conda 会自动进入记录的环境；
-环境被删除或改名后需重新安装命令。
+安装完成后打开**新终端**。
 
 ```bash
-liquid-agent       # Web workspace
-liquid-agent cli   # Terminal interface
-liq                # Short alias for Web
-liquid-agent wiki  # Project homepage and documentation
+liquid-agent              # 打开工作台
+liquid-agent --version    # 查看版本
+liquid-agent cli          # 打开交互式终端
+liquid-agent wiki         # 访问项目网站
 ```
 
-`liquid-agent web` 和 `liquid-agent client` 也打开 `/#/agent`。介绍页 **Try it**
-直接打开本安装指南，不检查或启动本地工作台。若要进入已安装的工作台，请使用启动器
-在终端打印的地址。自定义端口使用 `liquid-agent wiki --port YOUR_PORT` 或服务自身 URL。
+`liq`、`liquid-agent web` 和 `liquid-agent client` 也可以打开工作台。需要指定端口时可用 `liquid-agent web --port YOUR_PORT`。
 
 ## OpenAI 对话运行时
 
-OpenAI 对话路线除了应用及已配置 OpenAI API key，还需要兼容的 Codex 运行时。请将 `codex` 加入 `PATH`，或把 `LIQUID_AGENT_CODEX_BIN` 设为可执行文件的绝对路径。macOS 也可发现兼容的桌面应用内置运行时。
+使用 OpenAI 时，在密钥管理中输入 OpenAI API key。引导安装会准备 Codex 运行时。自行管理环境时，请将兼容的 `codex` 加入 `PATH`，或将 `LIQUID_AGENT_CODEX_BIN` 设为可执行文件的绝对路径。更换运行时后重新打开工作台。ChatGPT 订阅登录与 API 访问需要分别配置。
 
-此集成已使用 `0.153.0-alpha.5` 实测。请使用应用包随附或建议的运行时版本，独立升级前先核查兼容性。缺少运行时或协议不兼容会作为安装配置错误提示；ChatGPT 订阅登录不能替代配置的 API key。
-
-Gemini 与本地模型使用各自配置的提供商路线。切换保留相同对话与已完成结果，同时遵守各自的隐私与协议要求。见[云端配置](../guides/openai-configuration.md)和[本地模型](../guides/local-models.md)。
+Gemini 与本地模型各有对应配置。切换模型时会保留当前对话和已完成结果。详见[在线模型配置](../guides/openai-configuration.md)和[本地模型](../guides/local-models.md)。
 
 ## 可选本地模型
 
-不加 `local` 时只安装在线模型使用版，不显示本地模型菜单、不下载权重。
+引导安装默认不下载权重。可以在工作台的本地模型管理界面中选择模型。下面的命令供自备 Python 环境的用户使用。
 本地安装使用相同的用户信息目录，模型放在其中的 `models/` 子目录：
 
 ```bash
@@ -398,8 +404,9 @@ CLI 菜单显示审核过的多模态 Ollama 候选、下载量及工作内存�
 这会缩短实际安装的上下文并重新估算容量，但仍须以目标电脑上的加载和工具探测为准。
 如果完整 Web 对话和科学工具超出上下文预算，请减少其他内存占用或选择更大的上下文。
 
-Web 模型库提供 19 个本地模型，保留 Qwen 和 Muse，并增加多种中小型选择。
-既有配置和密钥会保留。详见[本地模型及硬件要求](../guides/local-models.md#november-local-models)。
+纯文本 Qwen3 GGUF 选项已移除。候选为 Qwen3.5 4B/9B、Qwen3.8 27B 和 Muse
+Glimmer 30B，依据官方 model card 保留，并受容量筛查约束。
+既有配置和密钥会保留。[本地语言模型](../guides/local-models.md)说明完整设置方式。
 安装探测不代表已经确认科研准确性或长任务可靠性。
 
 本地安装保留云端密钥和固定型号，Web 模型菜单或 CLI 随时切换。
@@ -443,29 +450,14 @@ liquid-agent update --rollback
 
 ## 安全卸载
 
-先关闭 Web 工作台；其托管的 Ollama 会一起退出。若只启动过模型服务而未启动 Web，
-先按 Ctrl+C 停止。首次更新前，从安装时的同一代码目录、同一 Python 环境运行
-卸载程序；更新后使用 `liquid-agent uninstall`，由当前受管理版本完成卸载。
-先预览精确删除路径：
+先关闭工作台，在新终端执行第一行命令预览将要移除的内容。确认列出的路径属于你要卸载的版本后，再执行第二行。
 
 ```bash
-bash scripts/uninstall_liquid_agent_cli.sh --dry-run --purge-private --purge-models
-bash scripts/uninstall_liquid_agent_cli.sh --yes --purge-private --purge-models
+liquid-agent uninstall --dry-run
+liquid-agent uninstall --yes
 ```
 
-受管理的安装可改用：
-
-```bash
-liquid-agent uninstall --dry-run --purge-private --purge-models
-liquid-agent uninstall --yes --purge-private --purge-models
-```
-
-Windows PowerShell：
-
-```powershell
-.\scripts\uninstall_liquid_agent_cli.ps1 -DryRun -PurgePrivate -PurgeModels
-.\scripts\uninstall_liquid_agent_cli.ps1 -Yes -PurgePrivate -PurgeModels
-```
+默认会保留个人信息和模型。如果还想删除个人存储，请先备份需要的内容。
 
 不加清理选项时，只移除本代码目录安装的 Python 包、启动命令和 PATH 登记。
 更新后保留用于回退的原可编辑 Python 包及受管理的程序版本也会一并移除。

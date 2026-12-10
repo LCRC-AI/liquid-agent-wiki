@@ -31,7 +31,7 @@ Constrained local contexts discover complete configuration contracts on demand a
 
 ## Installation, storage and privacy
 
-`liquid-agent` opens the Web workbench; `liquid-agent cli` enters the terminal interface. `web` remains an alias. macOS, Linux and Windows have native installer entry points. Installers ask for a **personal-information directory**, separate from research inputs. Local-model weights use its `models/` child. See [installation](../getting-started/installation.md).
+`liquid-agent` opens the Web workbench; `liquid-agent cli` enters the terminal interface. `web` remains an alias. The source folder includes setup scripts for macOS, Linux and Windows. During setup, choose a **personal data directory** separate from research inputs. Local-model weights use its `models/` child. See [installation](../getting-started/installation.md).
 
 Private configuration, credentials, user memory and skill amendments belong to personal storage. User memory normally uses `memory/preferences.sqlite3`; task memory and handoffs belong to task-owned output folders. Without the installation's explicit storage setting, the runtime uses its OS configuration root. `liquid-agent skills root` reports the effective skill directory. Moving to Trash is reversible; permanently deleting a task removes its owned state, not its original datasets or independently retained linked-task snapshots.
 
@@ -73,7 +73,7 @@ V0.2 保留既有科学流程。结构化输入检查识别带分数区间与区
 
 ## 安装、存储与隐私
 
-`liquid-agent` 打开 Web 工作台，`liquid-agent cli` 进入终端；`web` 别名继续可用。macOS、Linux 与 Windows 都有原生安装入口。安装器要求选择独立于研究输入的**个人信息目录**，本地模型权重使用其 `models/` 子目录。详见[安装指南](../getting-started/installation.md)。
+`liquid-agent` 打开 Web 工作台，`liquid-agent cli` 进入终端；`web` 别名继续可用。源码文件夹提供 macOS、Linux 与 Windows 的安装脚本。安装时选择独立于研究输入的**个人数据目录**，本地模型权重使用其 `models/` 子目录。详见[安装指南](../getting-started/installation.md)。
 
 私有配置、凭据、用户记忆与技能修改属于个人存储。用户记忆通常使用 `memory/preferences.sqlite3`；任务记忆与交接文件位于任务专属输出目录。没有安装器明确指定的目录时，使用操作系统配置根目录。`liquid-agent skills root` 显示实际技能路径。移入回收站可恢复；彻底删除任务会清理其专属状态，不删除原始数据或链接任务独立保留的快照。
 

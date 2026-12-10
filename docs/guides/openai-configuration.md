@@ -11,6 +11,8 @@ requests remain available to internal services and explicit legacy diagnostics.
 Changing models does not replace liquid-biopsy knowledge, skills,
 dataset context, tool checks, cancellation, or user review between steps.
 
+For the OpenAI route, enter your API key in **Manage keys**. If the app reports that the Codex runtime is missing, follow the [installation guide](../getting-started/installation.md). For a custom setup, make `codex` available on `PATH` or set `LIQUID_AGENT_CODEX_BIN` to the executable’s absolute path, then reopen the workbench.
+
 In the same conversation, switching GPT models, providers or local profiles keeps
 the safe conversation context, attachments, current plan, completed results and
 task memory. Earlier relevant decisions can be retrieved from task checkpoints
@@ -51,14 +53,7 @@ running analyses are not hot-swapped to a different implementation mid-task.
 If a model is unavailable, the application reports the error. It never silently
 switches providers or upgrades to a more expensive model.
 
-A new model release does not necessarily require an API adapter rewrite. When
-the endpoint and supported request parameters remain compatible, the change
-can be limited to the reviewed selection catalog; the CLI already accepts
-explicit `gpt-*` IDs. Endpoint or parameter changes, SDK incompatibilities and
-model deprecations require a targeted compatibility review and, when necessary,
-adapter changes. The application does not automatically discover or select new
-models at runtime. A reviewed catalog update can change the default resolved by
-`auto`; it does not silently rewrite saved explicit model IDs.
+A catalog update may change the model selected by `auto`. An explicit choice keeps its saved model ID. Use `/llm models` to check the options available in your installation.
 
 ```text
 /llm models
@@ -174,7 +169,9 @@ A rejected operation leaves the manager open with the error visible. Saving a
 key stores it; it does not prove that the provider accepts it or that the account
 has credit. Actual API errors are reported when a request is made.
 
-Configuration is stored in `llm_config.json` in the OS user configuration folder:
+After guided setup, the workbench and CLI save keys in `credentials/llm_config.json` under the personal data folder you chose during setup. Keep that folder private. If it is on an external drive, connect the drive before launching the application.
+
+For a custom environment, `LIQUID_AGENT_USER_DATA_DIR` takes priority. If it is unset, `LIQUIDBIOPSY_CONFIG_DIR` can select a private folder. Changing folders does not move existing keys. Without either setting, the usual locations are as follows.
 
 - macOS: `~/Library/Application Support/liquidbiopsy_agent/`
 - Linux: `~/.config/liquidbiopsy_agent/`
@@ -183,22 +180,6 @@ Configuration is stored in `llm_config.json` in the OS user configuration folder
 Writes use a private temporary file, an atomic replacement, and owner-only file
 permissions on POSIX. Saved keys use **authenticated Fernet encryption**. The master key stays in the native OS credential store; a locked or unavailable store fails closed. Protect your user account and backups. API responses to the UI contain only key IDs, names, default selections and
 key-presence flags, never the saved secret or encrypted token. Keys are not stored in browser persistence or graph checkpoints.
-`LIQUIDBIOPSY_CONFIG_DIR` overrides the configuration folder for both CLI and
-Web, including a directory on a data disk. Choose a private directory outside
-the source checkout and any Git repository. For example, on macOS:
-
-```bash
-export LIQUIDBIOPSY_CONFIG_DIR="/Volumes/YourDataDisk/liquid-agent-private/config"
-liquid-agent web
-```
-
-Use the same environment setting when launching `liquid-agent` in the terminal.
-Keys entered afterward are saved in that directory's `llm_config.json`. Setting
-this variable does not move or delete existing credentials; an empty destination
-requires entering the key again. Keep the disk mounted when using this setting.
-The default remains the OS user configuration folder outside the source checkout.
-Local `.env` files and `llm_config.json` are also excluded by Git ignore rules;
-these rules do not remove files already committed to Git history.
 
 Legacy configuration is migrated on read. Pre-version-3 credentials removed by
 the OpenAI-only migration are not revived. Version-4 configurations retain independent OpenAI and Gemini key libraries
@@ -209,8 +190,7 @@ environment variables are ignored, preventing accidental cross-provider routing.
 
 The launcher preserves a caller-supplied `OPENAI_API_KEY` across Conda activation,
 so a stale Conda environment variable cannot replace it. Saved OpenAI settings
-still take precedence over environment keys. Regenerate installed command shims
-with the installer after upgrading if they predate this launch-environment fix.
+still take precedence over environment keys.
 
 Deleting a default key disables subsequent requests using it, including from
 existing client objects, until another default is explicitly selected or a first
@@ -253,7 +233,7 @@ recovery information is not a successful live GPT answer.
 
 ## Key-management entry in the live workspace
 
-Open the model selector beside the composer, then **Manage keys**. The example below shows an empty input so no credential is visible.
+Open the model selector beside the composer, then **Manage keys**. The earlier interface capture below shows the key-management entry with no credential visible; the current manager adds named keys and per-provider default selection.
 
 [![The real key-management dialog; credentials are not visible.](../assets/current-workspace/12-key-manager.png)](../assets/current-workspace/12-key-manager.png)
 
@@ -267,6 +247,8 @@ The real key-management dialog; credentials are not visible.
 # OpenAI GPT 配置（中文）
 
 Liquid Agent **默认使用 OpenAI GPT API**，通过 `https://api.openai.com/v1` 的 Responses API 调用。Web 和 CLI 共用 Codex 对话控制器、凭据/模型策略及 LangGraph 科学执行层。内部服务与显式既有诊断仍可直接使用 SDK 请求。更换模型不会替代液体活检知识、skills、数据集上下文、工具检查、取消或步骤之间的用户审阅。
+
+使用 OpenAI 时，请在**管理密钥**中填写 API key。如果提示缺少 Codex 运行时，请查看[安装指南](../getting-started/installation.md)。使用自定义环境时，可将 `codex` 加入 `PATH`，或将 `LIQUID_AGENT_CODEX_BIN` 设置为可执行文件的绝对路径，然后重新打开工作台。
 
 在同一对话内切换 GPT 型号、提供方或本地配置，会保留安全对话上下文、附件、当前计划、已完成结果和任务记忆。较早的相关决定超出模型近期上下文时，可以从任务检查点检索。这表示任务证据得到保留，并不承诺每个模型都能在提示中逐字容纳全部历史。真正修改历史会使过时上下文失效；提供方的隐私规则仍然适用。
 
@@ -293,9 +275,7 @@ Healthcare 配置可用于比较科研文献等任务，沿用所选账号和工
 
 Web 选择器从 `/api/llm/config` 获取目录，不另存第二份模型 ID 列表。CLI 也接受固定的 `gpt-*` 模型 ID。目录更新时，已保存的显式选择不变；被移除的 GPT-5.6 ID 需要手动重选后才能继续请求。目录和适配器更新在重启本地服务后生效；不会在分析途中热切换实现。模型不可用时，应用报告错误，绝不静默切换提供商或升级到更昂贵模型。
 
-新模型发布不一定需要重写 API 适配器。端点及支持的请求参数兼容时，通常只需更新审查后的选择目录；CLI 已接受显式 `gpt-*` ID。端点或参数变化、SDK 不兼容及模型弃用需要有针对性的兼容审查，必要时修改适配器。应用不会在运行时自动发现或选择新模型。审查后的目录更新可以改变 `auto` 解析的默认型号，但不会静默改写已保存的显式模型 ID。
-
-新模型发布不一定需要重写 API 适配器。端点及支持的请求参数兼容时，通常只需更新审查后的选择目录；CLI 已接受显式 `gpt-*` ID。端点或参数变化、SDK 不兼容及模型弃用需要有针对性的兼容审查，必要时修改适配器。应用不会在运行时自动发现或选择新模型；更新目录不会改变 `auto` 或已保存的固定型号。
+目录更新可能改变 `auto` 对应的默认型号。手动固定的型号会保留原来的 ID。可用 `/llm models` 查看当前安装提供的选项。
 
 ```text
 /llm models
@@ -364,7 +344,9 @@ Gemini 4 系列在普通对话和摘要请求中使用 low thinking，输出上�
 
 操作被拒绝时，管理界面保持打开并显示错误。保存密钥只是存储，不证明服务商接受它或账户有余额；实际调用时才会报告 API 错误。
 
-配置存储在操作系统用户配置目录中的 `llm_config.json`：
+使用引导安装后，工作台和命令行都会将密钥保存到安装时选择的个人数据目录下的 `credentials/llm_config.json`。请勿分享此目录。如果目录位于移动硬盘上，请在启动前连接硬盘。
+
+自行管理环境时，`LIQUID_AGENT_USER_DATA_DIR` 优先。未设置它时，可通过 `LIQUIDBIOPSY_CONFIG_DIR` 指定私人目录。更换目录不会迁移已有密钥。两者均未设置时，通常使用以下位置。
 
 - macOS：`~/Library/Application Support/liquidbiopsy_agent/`
 - Linux：`~/.config/liquidbiopsy_agent/`
@@ -372,18 +354,9 @@ Gemini 4 系列在普通对话和摘要请求中使用 low thinking，输出上�
 
 写入使用私有临时文件、原子替换，以及 POSIX 上仅所有者可访问的文件权限。密钥使用 **Fernet 认证加密**，主密钥保存在操作系统凭据库；凭据库不可用或被锁定时明确报错，不回退到明文。请保护用户账户和备份。返回 UI 的 API 响应仅包含密钥 ID、名称、默认项及存在标记，不包含秘密值或加密密钥。密钥不存于浏览器持久化或图检查点。
 
-CLI 和 Web 都支持通过 `LIQUIDBIOPSY_CONFIG_DIR` 指定配置目录，包括数据盘中的目录。请选择源码目录和任何 Git 仓库之外的私有目录。例如在 macOS 上：
-
-```bash
-export LIQUIDBIOPSY_CONFIG_DIR="/Volumes/YourDataDisk/liquid-agent-private/config"
-liquid-agent web
-```
-
-启动终端 `liquid-agent` 时使用同一个环境变量。此后输入的 Key 会保存到指定目录的 `llm_config.json`。设置变量不会迁移或删除原有凭据；如果目标目录为空，需要重新输入 Key。使用期间需保持数据盘挂载。默认保存位置仍是源码目录之外的操作系统用户配置目录。Git 忽略规则也排除了本地 `.env` 和 `llm_config.json`，但忽略规则无法清除已经提交到 Git 历史的文件。
-
 旧配置在读取时迁移。旧版 OpenAI-only 迁移已移除的凭据不会复活；schema 4 独立保存 OpenAI 和 Gemini 的具名密钥库及默认项，并移除不支持的提供商、代理端点和本地模型路径。已固定的 GPT ID 继续固定。选择 `auto` 采用经济默认值。通用旧 API key 与 base URL 环境变量被忽略，防止意外跨提供商路由。
 
-启动器在 Conda 激活时保留调用者提供的 `OPENAI_API_KEY`，防止陈旧 Conda 环境变量替换它。已保存 OpenAI 设置仍优先于环境密钥。如果已安装命令包装器早于此启动环境修复，升级后用安装程序重新生成。
+启动器在 Conda 激活时保留调用者提供的 `OPENAI_API_KEY`，防止陈旧 Conda 环境变量替换它。已保存 OpenAI 设置仍优先于环境密钥。
 
 删除默认密钥会禁用后续使用它的请求，包括来自已有客户端对象的请求；明确选择另一默认项，或向空密钥库添加第一把密钥后恢复访问。系统记录不得静默重新启用环境密钥。CLI 的 `/llm delete <provider>` 删除该家全部已保存密钥；Web 中只删除选中的单把密钥。此操作不会从 Shell 移除变量，也无法撤回已发送的请求。模型变化影响选定会话和新会话默认值，不改变其他活跃会话的显式模型选择。
 
@@ -400,7 +373,7 @@ liquid-agent web
 
 ## 实操工作区中的密钥入口
 
-点击输入框旁的模型选择器，再点 **Manage keys**。下图输入框为空，不会显示任何凭据。
+点击输入框旁的模型选择器，再点 **Manage keys**。下图为此前界面的入口截图，不会显示任何凭据；当前管理界面新增了具名密钥和各家默认项选择。
 
 [![实际密钥管理弹窗，不显示凭据。](../assets/current-workspace/12-key-manager.png)](../assets/current-workspace/12-key-manager.png)
 

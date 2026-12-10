@@ -123,13 +123,9 @@ accepted Skills or scientific results. Earlier events are not used to rebuild a
 cleared collection automatically. An existing package can still be retrieved
 while learning is paused.
 
-## Sharing early-access experience
+## Sharing experience with the project
 
-The application updates the contribution package locally. Nothing is uploaded or
-sent automatically. A tester can take `latest-contribution.zip` from the personal
-directory, or request its ordinary conversation download link, and manually send
-that file to the project team.
-Share only through the explicit manual contribution workflow.
+The application prepares a contribution package locally. If you choose to share it, find `latest-contribution.zip` in your personal directory or request its download link in a conversation. Review the file, then send it to the maintainer yourself.
 
 The package contains `manifest.json`, controlled experience and case records, and
 a readable `README.md`. It omits raw conversations, patient identifiers,
@@ -247,10 +243,10 @@ liquid-agent learning package
 不会清除长期记忆、已接受的 Skills 或科学结果。
 清除前的事件不会被自动用于重建已清空的集合。暂停时仍可取出已有包。
 
-## 分享早鸟测试经验
+## 向项目分享经验
 
 应用只在本地更新贡献包，不会自动上传或发送任何内容。
-测试用户可以从个人目录取出 `latest-contribution.zip`，或主动在普通对话中获取下载链接，
+你可以从个人目录取出 `latest-contribution.zip`，或主动在普通对话中获取下载链接，
 再根据自己的选择把这个包分享给维护者。
 
 包中包含 `manifest.json`、受控的经验和案例记录，以及可读的 `README.md`。

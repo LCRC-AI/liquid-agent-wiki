@@ -1,4 +1,5 @@
 <a id="english"></a>
+
 [English](#english) | [简体中文](#chinese)
 
 # Research validation and interpretation
@@ -70,7 +71,7 @@ The new own length-regressor persistence executes no unsafe saved Python object.
 
 Scientific outputs are local. Local reports retain input/parameter/resource hashes and detailed provenance; reviewed model-visible summaries contain only permitted aggregate evidence and interpretation limits. Raw patient tables, sequences, identifiers, credentials and personal paths are not automatically forwarded. An image explicitly attached by the user follows the separately supported image-input path. UI/Docs language selection never changes scientific data, old reports or the model's chosen response language.
 
-Clinical sensitivity/specificity, tumour fraction accuracy, MRD negativity/positivity and detection limits require appropriate independently validated evidence. Paper performance belongs to that paper's assay and cohort; it is not the agent's performance. The owner-protected usage agreement and release waitlist remain unchanged by these research-method documents.
+Clinical sensitivity/specificity, tumour fraction accuracy, MRD negativity/positivity and detection limits require appropriate independently validated evidence. Paper performance belongs to that paper's assay and cohort; it is not the agent's performance.
 
 
 ## Latest practical evidence — 17–18 October 2026
@@ -147,7 +148,7 @@ MOFA+ 完成原生训练拟合，训练重建不代表保留集因子推断。�
 
 科学输出保留本地。本地报告记录哈希与详细溯源；模型可见摘要仅含经审阅允许的汇总与解释限制，不自动外传原患者表、序列、身份、凭据和个人路径。用户明确附加的图片使用独立支持的图像输入路径。UI/Docs 语言不能改变科学数据、旧报告或模型自主选择的回答语言。
 
-临床敏感度/特异度、TF 准确度、MRD 阴阳性和检出限需要相应独立证据。论文性能属于其 assay/队列，不是 Agent 性能。本次研究文档不改动受保护使用协议或发布 waitlist。
+临床敏感度/特异度、TF 准确度、MRD 阴阳性和检出限需要相应独立证据。论文性能属于其 assay/队列，不是 Agent 性能。
 
 ## 最新实操证据——2026 年 10 月 17–18 日
 
