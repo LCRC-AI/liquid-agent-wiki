@@ -11,19 +11,23 @@ For a complete real-data example, use the [GSE174302 illustrated workflow](works
 
 ## 1. Open the Application
 
-```bash
-liquid-agent
-```
+If the workbench is already open after setup, continue to the model menu. To return later, open the folder you extracted and use the launcher for your computer.
 
-The browser opens the local agent workbench directly. `liquid-agent client` is
-an equivalent entry point; `liquid-agent web` is also supported. Use `liquid-agent cli` for the terminal. The public homepage is for browsing before
-installation: its **Try it** link always opens the detailed installation Docs and
-does not check for a local workspace.
+| Computer | Open the workbench |
+| --- | --- |
+| Mac | Double-click `start_liquid_web.command`. |
+| Windows | Double-click `start_liquid_web_windows.cmd`. |
+| Linux | Open a new terminal and run `liquid-agent`. |
+
+Keep the launch window open while you work. The browser shows a local address. On the empty conversation screen, **Portal guide** opens the installation article in the selected language, even offline. For the terminal interface, run `liquid-agent cli`.
 
 ## 2. Configure GPT
 
+If you prefer a local model, follow [local model setup](../guides/local-models.md) and continue to step 3.
+
 Use the model selector and **Manage keys** to enter your OpenAI API key. Start
-with `gpt-6-luna`; `gpt-6-sol` and `gpt-6-astra` are explicit alternatives. The menu shows model names and key status. If authentication
+with `auto`, which selects `gpt-6.1-terra`. Select a specific model, such as `gpt-6.2-sol`, to pin it.
+The menu shows model names and key status. If authentication
 fails, inspect the error and key configuration rather than treating a failed
 response as a successful analysis. See [GPT configuration](../guides/openai-configuration.md).
 
@@ -33,9 +37,7 @@ Choose **New chat**, select a local dataset folder, and wait for the scan to
 finish. Keep your data disk mounted while working. Scanning identifies available
 inputs; it does not mean an analysis has run.
 
-For a complete example of the interface and review flow, follow the
-[illustrated workspace walkthrough](workspace-walkthrough.md). Renaming a file
-does not make its assay compatible.
+If you want to practise first, the [illustrated examples](tested-workflows.md) use small synthetic inputs. For your own study, review the [assay input requirements](../guides/assay-tables.md) before choosing a folder.
 
 ## 4. Ask, Review, Then Authorize
 
@@ -79,6 +81,14 @@ CLI interface text remains English even when the website is Chinese.
 
 A cloud key is not required for a configured local profile. Use **Manage local models**, select its human-readable name, and check that its server is running. Follow [local-model setup](../guides/local-models.md); installed weights and a successful tool probe do not establish scientific accuracy for every workflow.
 
+## Choose the correct input contract
+
+For a new research method, first ask: “Inspect the attached files and explain the measured representation, missing assay/reference requirements and supported method. Do not run analysis or download resources.” The model can then prepare an owned typed contract when the necessary information is actually supplied. Review the exact discovered task before authorizing it.
+
+A protein matrix is not a proteomic feature-long export; a gene matrix is not a FASTQ stream; track width is not molecular fragment length. Original-resource models stay blocked without the separate host review. An independent length model needs its own reviewed train/infer purpose, true independent labels and subject-disjoint splits; synthetic engineering does not supply a usable clinical model. See [configured methods](../guides/upgraded-methods.md).
+
+When a visit table is attached, a numerical timeline request should retain every declared visit, measured zero, reported missing/QC states and assay/threshold changes. No plot is implied by requesting a numeric summary. Missing values are not zero or negative; reported detection status is not clinical truth.
+
 <!-- BEGIN CHINESE TRANSLATION -->
 
 ---
@@ -93,21 +103,27 @@ A cloud key is not required for a configured local profile. Use **Manage local m
 
 ## 1. 打开应用
 
-```bash
-liquid-agent
-```
+如果安装后已经打开工作台，可直接进入下一步。以后再次使用时，打开之前解压的文件夹，按系统选择启动方式。
 
-不带子命令默认进入 Web；`liquid-agent web` 仍可用，`liquid-agent cli` 则进入终端。浏览器会直接打开本地智能体工作台，`liquid-agent client` 是等效入口。公开首页供安装前浏览，其 **Try it（开始使用）**链接始终直接打开详细安装文档，不检查本地工作台。
+| 电脑 | 打开工作台 |
+| --- | --- |
+| Mac | 双击 `start_liquid_web.command`。 |
+| Windows | 双击 `start_liquid_web_windows.cmd`。 |
+| Linux | 新开终端，运行 `liquid-agent`。 |
+
+使用期间请保持启动窗口打开。浏览器会显示本机地址。在空白对话页点击**使用指南**可打开当前界面语言的本地安装文章，离线也能阅读。如需终端对话，运行 `liquid-agent cli`。
 
 ## 2. 配置 GPT
 
-通过模型选择器中的 **Manage keys（管理密钥）**输入 OpenAI API key。默认使用 `gpt-6-luna`，也可手动选择 `gpt-6-sol` 或 `gpt-6-astra`；菜单直接显示模型名和密钥状态。如果身份验证失败，应检查报错与密钥配置，不能将失败回复当成成功分析。详见 [GPT 配置](../guides/openai-configuration.md)。
+如果选择本地模型，请按[本地模型指南](../guides/local-models.md)完成配置后，直接进入第 3 步。
+
+通过模型选择器中的 **Manage keys（管理密钥）**输入 OpenAI API key。默认 `auto` 选择 `gpt-6.1-terra`，也可手动选择并固定型号，例如 `gpt-6.2-sol`；菜单直接显示模型名和密钥状态。如果身份验证失败，应检查报错与密钥配置，不能将失败回复当成成功分析。详见 [GPT 配置](../guides/openai-configuration.md)。
 
 ## 3. 添加数据集
 
 选择 **New chat（新对话）**，添加本地数据集文件夹，等待扫描完成。工作期间请保持数据盘挂载。扫描用于识别可用输入，不意味着已经执行分析。
 
-如果希望先了解完整的界面与审阅流程，请参考[工作区图文教程](workspace-walkthrough.md)。仅修改文件名并不能使数据符合某种检测类型。
+想先练习时，可以使用[图文示例](tested-workflows.md)中的小型合成数据。使用自己的研究数据时，请先核对[检测数据格式要求](../guides/assay-tables.md)，再选择文件夹。
 
 ## 4. 先提问、审阅，再授权
 
@@ -137,4 +153,12 @@ liquid-agent
 
 ## 使用本地模型时
 
-已配置的本地模型不需要云端密钥。通过 **Manage local models（管理本地模型）**下载后按名称选择，系统会自动配置并启动所需的托管服务。详见[本地模型配置](../guides/local-models.md)；权重安装和工具探测通过并不能确认所有科研流程的准确性。
+已配置的本地模型不需要云端密钥。通过 **Manage local models（管理本地模型）**下载后按名称选择，系统会自动配置并启动所需的托管服务。详见[本地模型配置](../guides/local-models.md)；权重安装、工具探测通过与完整科研流程验收是不同阶段。
+
+## 选择正确的输入契约
+
+新研究方法应先请求：“Inspect the attached files and explain the measured representation, missing assay/reference requirements and supported method. Do not run analysis or download resources.” 只有所需信息真实提供后，模型才能准备对话自有的类型化契约。授权前审阅实际发现的任务。
+
+蛋白矩阵不等于蛋白特征长表；基因矩阵不是 FASTQ；轨道宽度不是分子片段长度。原资源模型需要独立的本地主机审查，否则保持阻止。自主长度模型需要其训练/推断专用审查范围、真实独立标签和受试者互斥划分；合成工程验证不提供可用的临床模型。参见[已配置方法](../guides/upgraded-methods.md)。
+
+添加访视表后，数值时间线应保留每个声明访视、测得的零值、报告的缺失/QC 状态以及检测版本/阈值变化。请求数值汇总不意味着授权画图。缺失不是零或阴性；报告的检出状态不等于临床真相。

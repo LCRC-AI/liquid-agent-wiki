@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "publicationCount": 104,
+  "bibliographySource": "docs/reference/bibliography.bib",
+  "summariesSource": "docs/reference/bibliography.md",
+  "countingRule": "Unique DOI-identified publications with one stable record and a summary in each language; not executable methods or clinical validation.",
+  "bibliographySha256": "dcf94802d0b81111bdda404f9154073248317ef1463fe0283b0503b87de8c4db",
+  "summariesSha256": "21b768cf880f0d32d9072e848daf3a0f3690f132095d1d94bb62460d03d7b1c9"
+}

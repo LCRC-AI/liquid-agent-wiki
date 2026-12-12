@@ -56,6 +56,19 @@
     {% if config.repo_url %}
       <div class="md-header__source">
         {% include "partials/source.html" %}
+        <script>
+          // Material keys GitHub facts by Docs path. Refresh on a repository
+          // change or after an hour, including when GitHub was unavailable.
+          try {
+            const repo = {{ config.repo_url | tojson }};
+            const cache = __md_get("__source_origin", sessionStorage);
+            const now = Date.now();
+            if (cache?.repo !== repo || now >= cache.expires) {
+              __md_set("__source", null, sessionStorage);
+              __md_set("__source_origin", { repo, expires: now + 60 * 60 * 1000 }, sessionStorage);
+            }
+          } catch { /* Session storage is optional. */ }
+        </script>
       </div>
     {% endif %}
   </nav>

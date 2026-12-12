@@ -9,12 +9,12 @@ Follow a researcher from cohort inspection to QC, differential analysis, figure 
 ## What you need
 
 - Start the browser workspace with `liquid-agent` (`liquid-agent web` also works). Use `liquid-agent cli` for the terminal, or `liquid-agent wiki` for the public homepage and Docs.
-- Configure an OpenAI key through the model menu → **Manage keys**. Current runs use `gpt-6-luna` through `auto`; older screenshots may show the model available when they were captured. No key appears in the screenshots. See [key storage and model selection](../guides/openai-configuration.md).
+- Configure an OpenAI key through the model menu → **Manage keys**. In V0.2, `auto` selects `gpt-6.1-terra`. Earlier screenshots may show another model. No key appears in the screenshots. See [key storage and model selection](../guides/openai-configuration.md).
 - Keep your data disk mounted. This example uses a separate working directory so existing tasks remain unchanged.
 
 The input is a **prepared subset of a public study**, not all of GEO accession GSE174302: 54 colorectal-cancer and 19 healthy samples from one recruitment centre, with all mRNA-annotated rows retained. `all.csv` has 19,813 features; `intron.csv` has 18,952; both have the same 73 samples. `metadata.csv`, two `.assay.json` manifests and `provenance.json` record the labels, count definitions and source hashes.
 
-This example uses a cohort prepared from published metadata before opening the interface. Choosing a folder does **not** automatically perform that cohort curation. Use the [assay-table contracts](../guides/assay-tables.md) to prepare your own inputs; see the study and preparation record. Do not infer case/control labels from filenames alone.
+Prepare the cohort from published metadata before choosing the folder. Use the [assay-table contracts](../guides/assay-tables.md) for your own inputs and verify case and control labels against the study metadata.
 
 ## 1. Choose data and check the cohort
 
@@ -171,10 +171,15 @@ Images and answers remain in their conversation after reload. **Trash** moves a 
 The isolated image conversation in Trash, with its Restore action.
 For **Stop**, **Guide**, missing-disk handling and service-restart recovery, consult [runtime controls](../guides/images-and-result-actions.md#ongoing-tasks-and-refresh).
 
-Use [scenario prompts](natural-language-examples.md) to adapt this workflow to a different question. This study is an example; assess suitability for your own assay and research question.
+Use [scenario prompts](natural-language-examples.md) to adapt the questions or practise with [small synthetic examples](tested-workflows.md).
 
+> The screenshots show the original study workflow with updated branding.
 
+## What this recorded study establishes
 
+This walkthrough records the stated GSE174302 interaction and outputs. Its two measurement definitions share the same cohort; agreement is not independent validation. Its screenshots and numerical counts are retained as recorded, not relabelled as new upgrade tests.
+
+Current method-specific setup is documented in the [configured-method guide](../guides/upgraded-methods.md). Raw/feature-long inputs and model resources have stricter contracts than this processed-matrix workflow. A model can review newly registered artifact relationships without sending raw tables or report prose through the privacy gateway.
 
 <!-- BEGIN CHINESE TRANSLATION -->
 
@@ -189,12 +194,12 @@ Use [scenario prompts](natural-language-examples.md) to adapt this workflow to a
 ## 开始前准备
 
 - `liquid-agent` 默认打开 Web；`liquid-agent web` 也可用。终端对话使用 `liquid-agent cli`，公开主页和文档使用 `liquid-agent wiki`。
-- 在输入框旁的模型菜单 → **Manage keys** 配置 OpenAI key。当前通过 `auto` 使用 `gpt-6-luna`；较早截图可能保留拍摄时可用的型号。截图不显示密钥。详见[密钥存储与模型选择](../guides/openai-configuration.md)。
+- 在输入框旁的模型菜单 → **Manage keys** 配置 OpenAI key。V0.2 通过 `auto` 使用 `gpt-6.1-terra`；较早截图可能保留拍摄时可用的型号。截图不显示密钥。详见[密钥存储与模型选择](../guides/openai-configuration.md)。
 - 保持数据盘挂载。本示例使用单独的工作目录，避免影响已有任务。
 
 输入是**事先准备的公开研究子队列**，不是整个 GSE174302：同一招募中心的 54 个结直肠癌与 19 个健康样本，保留所有 mRNA 注释行。`all.csv` 有 19,813 个特征，`intron.csv` 有 18,952 个特征，二者均为相同的 73 个样本；另有 `metadata.csv`、两份 `.assay.json` 和 `provenance.json` 记录分组、计数定义与来源哈希。
 
-本示例使用依据公开元数据预先准备的队列；**选择文件夹不会自动完成这一步队列整理**。自己的数据需遵循[检测表格约定](../guides/assay-tables.md)，并记录研究来源和准备方法。不要仅凭文件名推断病例／对照标签。
+请先根据公开元数据整理队列，再选择文件夹。准备自己的数据时，请遵循[检测表格约定](../guides/assay-tables.md)，并对照研究元数据核实病例与对照分组。
 
 ## 1. 选择目录，核对队列
 
@@ -351,4 +356,12 @@ PCA 选区包含六个精确映射的样本点，小输入框可直接提交图�
 隔离图片对话进入 Trash 后，可以用 Restore 恢复。
 **Stop**、**Guide**、缺盘处理和服务重启恢复见[运行控制](../guides/images-and-result-actions.md#ongoing-tasks-and-refresh)。
 
-可继续使用[场景提问示例](natural-language-examples.md)，把本流程改写为其他问题。请根据自己的检测类型和研究问题判断适用性。
+进一步使用[场景提问示例](natural-language-examples.md)、[小型合成检测教程](tested-workflows.md)，了解各自的输入与结果范围。一个研究的操作验证不代表所有检测类型与所有使用场景都已验证。
+
+> 截图来自真实的历史研究流程，之后更新过品牌图像。
+
+## 本次记录研究的证据边界
+
+本教程记录声明的 GSE174302 交互与产物。两种测量定义来自同一队列，一致性不是独立验证。原截图与数值保持原记录，不改称升级的新测试。
+
+当前方法专用配置见[配置方法指南](../guides/upgraded-methods.md)。原始/特征长表和模型资源的契约比本教程已处理矩阵流程更严格。模型可读取新注册产物之间的支持关系，隐私网关不因此发送原表或报告正文。

@@ -136,6 +136,17 @@
   transition: color 160ms ease, border-color 160ms ease;
 }
 
+.liquid-capabilities-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 19px;
+}
+
+.liquid-capabilities-links .liquid-capabilities-docs {
+  margin-top: 0;
+}
+
 .liquid-capabilities-docs:hover {
   color: var(--liquid-text, #edf0ed);
   border-color: var(--liquid-text, #edf0ed);

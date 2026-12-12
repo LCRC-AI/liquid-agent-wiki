@@ -64,7 +64,6 @@ service itself restarted, the UI explains that the old running job is unavailabl
 ask to continue unfinished work from retained results. Browser storage must be
 available for refresh recovery.
 
-
 ## Figure regions and source data
 
 In Results, use **Select region to ask** in a figure toolbar, then drag a rectangle. A compact question field appears next to the selected region. Type a question and press Enter to send that crop as a normal image-and-text message. Leave it empty and press **+** to collect the crop in the main composer. Collect up to four images, remove any unwanted attachments, and send them with one shared instruction. Escape or Cancel dismisses a selection. Zoom and fit controls remain available; begin a new selection after changing the view.
@@ -141,7 +140,6 @@ The actual PCA and heatmap files are attached through the upload input, with the
 
 The model explains the uploaded images and the missing diagnostic evidence.
 
-
 [![The two uploaded figures stay with their actual question after reload and restoration.](../assets/current-workspace/35-uploaded-images-and-answer.png)](../assets/current-workspace/35-uploaded-images-and-answer.png)
 
 The two uploaded figures stay with their actual question after reload and restoration.
@@ -150,7 +148,13 @@ An uploaded PNG carries pixels, not the Results selection's data linkage. For ex
 
 Results currently embeds static figures with the application's own zoom, pan and region controls. A generated Plotly HTML file is not automatically an interactive Plotly panel in Results.
 
+> These screenshots show an earlier study workflow with updated branding.
 
+## Registered reports and safe numerical follow-ups
+
+**Ask** reviews the selected registered result; it does not itself rerun the calculation. A newly published report stores the opaque IDs of its embedded registered outputs. Its result-group folder may differ from the original calculation folder without losing that support. Missing provenance in an old report remains unknown rather than reconstructed from report prose.
+
+For complete longitudinal artifacts, the model can read validated visit-availability and assay/threshold-change counts while patient/visit identities, values and treatment stay local. LC-MS feature diagnostics expose recognized multi-feature blank/reference/QC/held-out aggregate metrics, not feature names or row lists. Complete local tables/figures remain available in Results and the report. Explicit image/crop submission is a separate user-directed vision path, not permission to upload raw scientific tables or new arrays. See [privacy](local-data-privacy.md).
 
 <!-- BEGIN CHINESE TRANSLATION -->
 
@@ -283,7 +287,6 @@ Web 对话支持通过左下角 **+**、剪贴板粘贴、拖拽文件添加图�
 
 模型解释上传图片及诊断证据缺口。
 
-
 [![刷新和恢复后，两张上传图仍与实际问题一起保留。](../assets/current-workspace/35-uploaded-images-and-answer.png)](../assets/current-workspace/35-uploaded-images-and-answer.png)
 
 刷新和恢复后，两张上传图仍与实际问题一起保留。
@@ -292,3 +295,10 @@ Web 对话支持通过左下角 **+**、剪贴板粘贴、拖拽文件添加图�
 
 Results 当前采用静态图配合应用自身的缩放、平移和选区工具。生成 Plotly HTML 不代表它会自动嵌入成 Results 中的 Plotly 交互面板。
 
+> 截图来自真实的历史研究流程，之后更新过品牌图像。
+
+## 注册报告与安全数值追问
+
+**Ask** 审阅选择的注册结果，不自动重跑计算。新发布报告保存其嵌入注册产物的不透明 ID，出版文件夹与原计算文件夹不同不会丢失支持关系。旧报告缺少出处时保持未知，不从正文反推关系。
+
+完整纵向产物允许模型读取经验证的访视可评估性和检测版本/阈值变化计数，患者/访视身份、数值及治疗保留本地。LC-MS 诊断提供已识别的多特征 blank/reference/QC/保留诊断聚合，不提供特征名或行列表。完整本地表格和图仍可在 Results 与报告查看。明确提交图片/裁剪是单独的用户指导视觉路径，不授权上传科学原表或新数组。参见[隐私](local-data-privacy.md)。

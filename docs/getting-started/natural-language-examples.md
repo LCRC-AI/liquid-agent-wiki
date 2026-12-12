@@ -4,7 +4,7 @@
 
 # Questions for Real Research Situations
 
-Use a question that states your scientific purpose, what may run, and where to stop. The first seven scenarios below follow the [real GSE174302 browser walkthrough](workspace-walkthrough.md); its screenshots show the actual questions, API answers and local outputs. The additional assay examples are **adaptable prompts**, not claims that those studies were executed in this documentation review.
+Use a question that states your scientific purpose, what may run, and where to stop. The first seven scenarios below follow the [real GSE174302 browser walkthrough](workspace-walkthrough.md); its screenshots show the actual questions, API answers and local outputs. The additional assay examples are **adaptable prompts**, not claims of completed studies.
 
 ## 1. New to the dataset: inspect, then plan
 
@@ -64,7 +64,7 @@ Then, when labels are ambiguous:
 
 > Verify which differential output belongs to each input definition. Check feature counts and finite estimates against the corresponding source provenance. Correct swapped table captions without recomputing.
 
-**Inspect:** Read the tables as well as the answer. During this documentation run, report review caught swapped measurement captions; an explicit provenance-based correction was needed. A successful model turn is not a substitute for scientific review. [Report review](workspace-walkthrough.md#8-revise-the-report-without-recomputing-the-matrices).
+**Inspect:** Read the tables as well as the answer. In the illustrated example, report review caught swapped measurement captions; an explicit provenance-based correction was needed. A successful model turn is not a substitute for scientific review. [Report review](workspace-walkthrough.md#8-revise-the-report-without-recomputing-the-matrices).
 
 ## Additional tasks to adapt to your own data
 
@@ -94,6 +94,20 @@ For schemas and implemented operations, use [assay tables](../guides/assay-table
 - Default Web: `liquid-agent`; explicit terminal: `liquid-agent cli`; public homepage: `liquid-agent wiki`.
 - In CLI, `/image "/path/to/figure.png" What does this show?` is an explicit image request. See [CLI commands](../reference/cli.md) for key and skill-review management.
 
+## Prompts for configured research methods
+
+These are adaptable prompts, not additional executed-cohort claims. Start with [input contracts](../reference/upgrade-method-contracts.md).
+
+| Purpose | English request | Evidence to inspect |
+| --- | --- | --- |
+| Visit availability | “Summarize this timeline for research, preserving missing visits and assay changes. Do not estimate a hazard ratio or recommend treatment.” | All declared visits retained; measured zero distinct from missing; reported QC failures masked; cross-gap/change deltas withheld. |
+| Proteomic features | “Inspect these feature-level DDA/DIA tables and annotation. Check subjects, runs, linear scale, missingness and the contrast. Do not fit yet.” | Actual feature-long schema, converter/design branch, physical versus biological replication, censoring and estimability. |
+| LC-MS QC | “Read the completed extraction and propose a separate diagnostic blank/QC policy. Do not filter features or correct drift yet.” | Actual blank/reference roles, ratios/detection support and eligible same-pool QCs; fitting diagnostics are not held-out patient validation. |
+| Paired integration | “Inspect molecular views and the patient/draw/aliquot join. Explain whether MOFA or DIABLO fits this design. Do not infer pairing or fit.” | Actual join, independent views, roles/labels, QC/batch review and training-only preprocessing. |
+| Own length model | “Explain the independent length-model train/infer gates and label provenance. Do not train or treat synthetic predictions as tumour fractions.” | Reviewed region rights, independent physical/orthogonal labels, subject-disjoint split, frozen owned model and compatible inputs. |
+
+A supplied metadata row can be structurally valid while scientific provenance remains unknown. An inspection finding is not analysis completion, and method configuration is not permission to run.
+
 <!-- BEGIN CHINESE TRANSLATION -->
 
 ---
@@ -102,7 +116,7 @@ For schemas and implemented operations, use [assay tables](../guides/assay-table
 
 # 面向真实研究场景的提问示例
 
-问题最好说明科学目的、允许执行什么、在哪里停止。前七个场景来自[真实 GSE174302 浏览器教程](workspace-walkthrough.md)，可查看实际问题、API 回答和本地结果截图。后面的检测示例是**需要按数据调整的提示模板**，不代表本次文档更新执行了那些研究。
+问题最好说明科学目的、允许执行什么、在哪里停止。前七个场景来自[真实 GSE174302 浏览器教程](workspace-walkthrough.md)，可查看实际问题、API 回答和本地结果截图。后面的检测示例是**需要按数据调整的提示模板**，不代表已经完成这些研究。
 
 ## 1. 初次接触数据：先检查，再规划
 
@@ -162,7 +176,7 @@ For schemas and implemented operations, use [assay tables](../guides/assay-table
 
 > 核对每种输入定义对应的差异结果，按来源记录检查特征数和有限估计数；纠正互换的表标题，不要重算。
 
-**检查：** 不只读回复，还要看实际表格。本次文档实操确实发现过测量标题互换，需要依据来源明确纠正。模型回合成功结束不能代替科学审阅。[报告步骤](workspace-walkthrough.md)。
+**检查：** 不只读回复，还要看实际表格。图文示例中的报告曾出现测量标题互换，需要依据来源明确纠正。模型回合成功结束不能代替科学审阅。[报告步骤](workspace-walkthrough.md)。
 
 ## 可根据自己数据调整的其他任务
 
@@ -191,3 +205,17 @@ For schemas and implemented operations, use [assay tables](../guides/assay-table
 - **Guide** 指导当前运行，**Stop** 请求取消，之后应阅读结束状态。
 - `liquid-agent` 默认 Web；`liquid-agent cli` 终端；`liquid-agent wiki` 公开主页。
 - CLI 用 `/image "/path/to/figure.png" 这是什么图？` 明确提交图片；密钥和技能审阅命令见 [CLI 参考](../reference/cli.md)。
+
+## 配置研究方法的提问模板
+
+以下是需要按输入调整的模板，不是新增已执行队列声明。先阅读[输入契约](../reference/upgrade-method-contracts.md)。
+
+| 目的 | 英文请求 | 需要查看的证据 |
+| --- | --- | --- |
+| 访视可评估性 | “Summarize this timeline for research, preserving missing visits and assay changes. Do not estimate a hazard ratio or recommend treatment.” | 全部声明访视、零值与缺失区分、报告 QC 失败掩蔽、跨缺口/版本变化不计算差值。 |
+| 蛋白特征 | “Inspect these feature-level DDA/DIA tables and annotation. Check subjects, runs, linear scale, missingness and the contrast. Do not fit yet.” | 真实特征长表、转换/设计分支、技术与生物重复、删失和可估计性。 |
+| LC-MS QC | “Read the completed extraction and propose a separate diagnostic blank/QC policy. Do not filter features or correct drift yet.” | 实际 blank/reference 角色、比值/检出支持和合格同池 QC；拟合诊断不是保留患者验证。 |
+| 配对整合 | “Inspect molecular views and the patient/draw/aliquot join. Explain whether MOFA or DIABLO fits this design. Do not infer pairing or fit.” | 实际关联表、独立视图、角色/标签、QC/批次审查及仅训练预处理。 |
+| 自主长度模型 | “Explain the independent length-model train/infer gates and label provenance. Do not train or treat synthetic predictions as tumour fractions.” | 区域权利审查、独立物理/正交标签、受试者互斥划分、自有冻结模型和输入兼容性。 |
+
+元数据行在结构上有效时，科学出处仍可能未知。检查结果不是分析完成，方法配置也不等于执行许可。

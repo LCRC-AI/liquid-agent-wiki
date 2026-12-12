@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { PortalCapabilities } from "./PortalCapabilities";
 import { PortalWave } from "./PortalWave";
 import { PortalResearchStats } from "./PortalResearchStats";
-import { PortalNewsArticle, PortalNewsBlock } from "./PortalNews";
+import { PortalNewsArticle, PortalNewsArchive, PortalNewsBlock } from "./PortalNews";
 import { findPortalNews } from "./portalNewsContent";
 import { LiquidWordmark } from "./LiquidWordmark";
 import { currentLanguage } from "./i18n";
@@ -30,7 +30,7 @@ function legacyDestination(route: string): string | null {
     const guide = section.split("/")[1];
     const paths: Record<string, string> = {
       data: "getting-started/web-ui/", results: "getting-started/web-ui/",
-      autopilot: "getting-started/quickstart/", llm: "guides/openai-configuration/",
+      autopilot: "getting-started/web-ui/", llm: "guides/openai-configuration/",
       deployment: "getting-started/installation/", privacy: "guides/local-data-privacy/",
     };
     return docsHref(paths[guide] || "getting-started/workspace-walkthrough/");
@@ -76,7 +76,7 @@ const FOOTER_GROUPS = [
   { title: "Start", links: [
     { label: "Install", path: "getting-started/installation/" },
     { label: "Attach data", path: "getting-started/web-ui/" },
-    { label: "Plan and run", path: "getting-started/quickstart/" },
+    { label: "Plan and run", path: "getting-started/web-ui/" },
     { label: "Review outputs", path: "guides/images-and-result-actions/" },
   ] },
   { title: "Examples", links: [
@@ -88,7 +88,8 @@ const FOOTER_GROUPS = [
   { title: "Resources", links: [
     { label: "Docs", path: "" },
     { label: "Workflow examples", path: "getting-started/workspace-walkthrough/" },
-    { label: "Current capabilities", path: "reference/capability-matrix/" },
+    { label: "Current capabilities", path: "reference/capability-status/" },
+    { label: "Research references", path: "reference/bibliography/" },
   ] },
 ];
 
@@ -116,15 +117,17 @@ function PortalFooter() {
       {FOOTER_GROUPS.map(group => <nav key={group.title} aria-label={t("{0} links", { 0: t(group.title) })}>
         <h2>{t(group.title)}</h2>
         {group.links.map(link => <a key={link.label} href={docsHref(link.path)}>{t(link.label)}</a>)}
-        {group.title === "Resources" && <a href="https://github.com/LCRC-AI/liquid-agent-wiki" target="_blank" rel="noreferrer">{t("Public repository")}</a>}
+        {group.title === "Resources" && <a href="https://github.com/LCRC-AI/liquid-agent-release" target="_blank" rel="noreferrer">{t("Source on GitHub")}</a>}
       </nav>)}
     </div>
     <div className="liquid-footer-bottom">
       <div className="liquid-footer-copyright">
         <span>© {new Date().getFullYear()} <LiquidWordmark />.</span>
         <span>{t("For liquid-biopsy research.")}</span>
+        <a href="https://github.com/LCRC-AI/liquid-agent-release/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">V0.2 code · GPL-3.0-only</a>
       </div>
       <div className="liquid-footer-legal" role="group" aria-label={t("Terms and licensing references")}>
+        <span>Early-access programme</span>
         <a className="portal-footer-terms" href={docsHref("release-terms/")}>{t("Terms of Use & Licensing")}</a>
       </div>
     </div>
@@ -190,8 +193,9 @@ export function LiquidPortal({ route }: { route: string }) {
     return () => { document.documentElement.lang = currentLanguage(); };
   }, [language]);
   const destination = legacyDestination(route);
-  const page = route.startsWith("#/explore") ? "explore" : route.startsWith("#/story") ? "story" : route.startsWith("#/news/") ? "news" : "home";
-  const newsTitle = findPortalNews(route)?.title || "News article not found";
+  const newsArchive = route === "#/news";
+  const page = route.startsWith("#/explore") ? "explore" : route.startsWith("#/story") ? "story" : newsArchive || route.startsWith("#/news/") ? "news" : "home";
+  const newsTitle = newsArchive ? "News" : findPortalNews(route)?.title || "News article not found";
   const [immersed, setImmersed] = useState(page === "home");
   useEffect(() => {
     setImmersed(page === "home");
@@ -231,7 +235,7 @@ export function LiquidPortal({ route }: { route: string }) {
       document.getElementById("liquid-main")?.focus();
     }}>{t("Skip to content")}</a>
     <PortalHeader page={page} />
-    {page === "explore" ? <PortalCapabilities /> : page === "story" ? <PortalStory /> : page === "news" ? <PortalNewsArticle route={route} /> : <PortalHome />}
+    {page === "explore" ? <PortalCapabilities /> : page === "story" ? <PortalStory /> : page === "news" ? (newsArchive ? <PortalNewsArchive /> : <PortalNewsArticle route={route} />) : <PortalHome />}
     <PortalFooter />
   </div>;
 }

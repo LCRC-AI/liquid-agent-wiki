@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "vite build && node scripts/build-docs.mjs",
     "build:docs": "node scripts/build-docs.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "predev": "npm run sync:research-references",
+    "sync:research-references": "node scripts/generate-research-references.mjs",
+    "prebuild": "npm run sync:research-references"
   },
   "dependencies": {
     "react": "^18.3.1",
