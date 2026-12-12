@@ -6,21 +6,21 @@
 
 <a id="packaged-installers-and-open-source"></a>
 
-Download V0.2 and follow the steps below for Mac, Windows or Linux. You can start without joining the waitlist.
+Open the release repository and follow its README to download LIQUID-Agent and install it on macOS, Windows or Linux. Joining the waitlist is optional.
 
-[Download source ZIP](https://github.com/LCRC-AI/liquid-agent-release/archive/refs/heads/main.zip){ .md-button .md-button--primary }
+[Open the GitHub repository](https://github.com/LCRC-AI/liquid-agent-release){ .md-button .md-button--primary }
 
 Interested in early testing? Read the [Terms of Use](../release-terms.md) for the early-access programme and apply below.
 
 [Join the Waitlist](https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=as2-rtQxAUuVzoJ0r-hT2crr7c84XABNtm_gHP1xL7VUN0owN1JPSFlaRzlCWVlCME1IMTNKWFlENC4u){ .md-button .md-button--primary target="_blank" rel="noopener noreferrer" }
 
-The project code uses [GNU GPL version 3 only (GPL-3.0-only)](https://github.com/LCRC-AI/liquid-agent-release/blob/main/LICENSE). [Third-party software, models and data](https://github.com/LCRC-AI/liquid-agent-release/blob/main/THIRD_PARTY.md) retain their own terms.
+The project code uses GNU GPL version 3 only (GPL-3.0-only). The release repository includes the license in `LICENSE` and notices for third-party software, models and data in `THIRD_PARTY.md`.
 
 The first setup needs an internet connection. You can open the workbench before choosing a model or entering an API key. Allow the setup window to finish downloading the tools and building the interface.
 
 ## Download and install
 
-1. Use the ZIP above, or open the [project on GitHub](https://github.com/LCRC-AI/liquid-agent-release) and choose **Code → Download ZIP**.
+1. Open the [release repository](https://github.com/LCRC-AI/liquid-agent-release) and select **Download the source ZIP** under **Quick Install** in its README.
 2. Extract the ZIP. Move the whole extracted folder to a permanent location such as Documents. Open the folder containing `README.md`. Keep this folder in place after installation.
 3. Follow the row for your computer.
 
@@ -287,21 +287,21 @@ The `local` extra supports language-model deployment; it does not install every 
 
 <a id="packaged-installers-and-open-source"></a>
 
-下载 V0.2 后，按照下方对应 Mac、Windows 或 Linux 的步骤安装。安装源码版无需加入候补名单。
+打开软件发布仓库，按照首页 README 中的说明，下载 LIQUID-Agent 并在 macOS、Windows 或 Linux 上安装。加入候补名单为可选步骤。
 
-[下载源码 ZIP](https://github.com/LCRC-AI/liquid-agent-release/archive/refs/heads/main.zip){ .md-button .md-button--primary }
+[打开 GitHub 仓库](https://github.com/LCRC-AI/liquid-agent-release){ .md-button .md-button--primary }
 
 如果想参加早期试用，请阅读该计划的[使用条款](../release-terms.md)，再通过下方按钮申请。
 
 [Join the Waitlist](https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=as2-rtQxAUuVzoJ0r-hT2crr7c84XABNtm_gHP1xL7VUN0owN1JPSFlaRzlCWVlCME1IMTNKWFlENC4u){ .md-button .md-button--primary target="_blank" rel="noopener noreferrer" }
 
-项目自有代码采用 [GNU GPL 第 3 版（仅此版本，GPL-3.0-only）](https://github.com/LCRC-AI/liquid-agent-release/blob/main/LICENSE)。[第三方软件、模型和数据](https://github.com/LCRC-AI/liquid-agent-release/blob/main/THIRD_PARTY.md)仍适用各自的条款。
+项目自有代码采用 GNU GPL 第 3 版（仅此版本，GPL-3.0-only）。发布仓库的 `LICENSE` 包含许可证全文，`THIRD_PARTY.md` 列出第三方软件、模型和数据的声明。
 
 首次安装请保持联网。你可以先打开工作台，之后再选择模型、配置密钥。安装时出现的文字窗口会显示下载和准备进度，请等它运行完成。
 
 ## 下载与安装
 
-1. 使用上方按钮下载 ZIP，或打开 [GitHub 项目页](https://github.com/LCRC-AI/liquid-agent-release)，点击绿色的 **Code**，选择 **Download ZIP**。
+1. 打开[软件发布仓库](https://github.com/LCRC-AI/liquid-agent-release)，在首页 README 的**快速安装**一节点击**下载源码 ZIP**。
 2. 解压 ZIP，把整个文件夹移到方便长期保存的位置，例如“文稿”或“文档”。打开后应能看到 `README.md`。安装后请保留这个文件夹和原来的位置。
 3. 按下表找到你的系统，打开对应文件。
 

@@ -1,3 +1,5 @@
+import { SOFTWARE_REPOSITORY_URL } from "./portalLinks";
+
 export type PortalNewsItem = {
   slug: string;
   title: string;
@@ -17,8 +19,8 @@ export const portalNews: PortalNewsItem[] = [
     title: "LIQUID-Agent is now open source",
     summary: "Explore the code behind your analyses, adapt it for your lab and manage your research history on your own computer.",
     subtitle: "The code is open to everyone. You manage your research history on your own computer.",
-    date: "2026-12-10",
-    dateLabel: "10 December 2026",
+    date: "2026-12-12",
+    dateLabel: "12 December 2026",
     illustration: "./assets/portal/news/open-source-box.png",
     introduction: [
       "With V0.2, we’re opening the code and research skills behind LIQUID-Agent. You can follow a figure back to the method that produced it, adapt a workflow for your lab and share improvements on GitHub.",
@@ -28,7 +30,7 @@ export const portalNews: PortalNewsItem[] = [
     ],
     sections: [],
     resources: [
-      { label: "View on GitHub", href: "https://github.com/LCRC-AI/liquid-agent-release" },
+      { label: "View on GitHub", href: SOFTWARE_REPOSITORY_URL },
       { label: "Installation guide", href: "./docs/en/getting-started/installation/" },
       { label: "Explore V0.2", href: "#/news/introducing-liquid-agent-v0-2" },
     ],
@@ -43,7 +45,7 @@ export const portalNews: PortalNewsItem[] = [
     illustration: "./assets/portal/news/v02-test-tube-rack.png",
     introduction: [
       "Good research rarely fits into a single conversation. A question becomes a plan; a result raises another question. Along the way, there are choices worth remembering, corrections worth learning from and evidence that deserves a closer look.",
-      "With LIQUID-Agent V0.2, we’re opening the source code on GitHub. You can download the project as a ZIP and follow the installation guide to run it on your own computer.",
+      "With LIQUID-Agent V0.2, we’re opening the source code on GitHub. The repository README explains how to download and install it on your own computer.",
       "This release brings longer-lasting research context, local behavior learning and a broader set of liquid-biopsy analyses into the same workspace. It also makes everyday work more fluid, from choosing a model to questioning a figure and saving a publication image. The purpose stays the same: help researchers follow the molecular signals of cancer with their evidence in view.",
     ],
     sections: [
@@ -111,9 +113,8 @@ export const portalNews: PortalNewsItem[] = [
       },
     ],
     resources: [
-      { label: "Download source", href: "https://github.com/LCRC-AI/liquid-agent-release/archive/refs/heads/main.zip" },
+      { label: "Get LIQUID-Agent on GitHub", href: SOFTWARE_REPOSITORY_URL },
       { label: "Installation guide", href: "./docs/en/getting-started/installation/" },
-      { label: "Explore the workspace", href: "#/explore" },
       { label: "What’s included", href: "./docs/en/reference/capability-status/" },
       { label: "Read the guides", href: "./docs/en/" },
     ],
@@ -160,7 +161,7 @@ export const portalNews: PortalNewsItem[] = [
       },
     ],
     resources: [
-      { label: "Install the current version", href: "./docs/en/getting-started/installation/" },
+      { label: "Install the current version", href: SOFTWARE_REPOSITORY_URL },
     ],
   },
 ];

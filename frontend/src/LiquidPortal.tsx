@@ -7,6 +7,7 @@ import { findPortalNews } from "./portalNewsContent";
 import { LiquidWordmark } from "./LiquidWordmark";
 import { currentLanguage } from "./i18n";
 import { portalText as t } from "./portalText";
+import { SOFTWARE_REPOSITORY_URL } from "./portalLinks";
 
 const DNA_HISTORY = "https://le.ac.uk/news/2019/september/10-celebrating-35-years-of-dna-fingerprinting";
 const LIQUID_RESEARCH = "https://le.ac.uk/lcrc/research/liquid-biopsy-for-detection-and-stratification-of-cancer";
@@ -74,7 +75,7 @@ function PortalHeader({ page }: { page: string }) {
 
 const FOOTER_GROUPS = [
   { title: "Start", links: [
-    { label: "Install", path: "getting-started/installation/" },
+    { label: "Install", href: SOFTWARE_REPOSITORY_URL },
     { label: "Attach data", path: "getting-started/web-ui/" },
     { label: "Plan and run", path: "getting-started/web-ui/" },
     { label: "Review outputs", path: "guides/images-and-result-actions/" },
@@ -116,15 +117,15 @@ function PortalFooter() {
       </nav>
       {FOOTER_GROUPS.map(group => <nav key={group.title} aria-label={t("{0} links", { 0: t(group.title) })}>
         <h2>{t(group.title)}</h2>
-        {group.links.map(link => <a key={link.label} href={docsHref(link.path)}>{t(link.label)}</a>)}
-        {group.title === "Resources" && <a href="https://github.com/LCRC-AI/liquid-agent-release" target="_blank" rel="noreferrer">{t("Source on GitHub")}</a>}
+        {group.links.map(link => <a key={link.label} href={"href" in link ? link.href : docsHref(link.path)}>{t(link.label)}</a>)}
+        {group.title === "Resources" && <a href={SOFTWARE_REPOSITORY_URL} target="_blank" rel="noreferrer">{t("Source on GitHub")}</a>}
       </nav>)}
     </div>
     <div className="liquid-footer-bottom">
       <div className="liquid-footer-copyright">
         <span>© {new Date().getFullYear()} <LiquidWordmark />.</span>
         <span>{t("For liquid-biopsy research.")}</span>
-        <a href="https://github.com/LCRC-AI/liquid-agent-release/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">V0.2 code · GPL-3.0-only</a>
+        <a href={SOFTWARE_REPOSITORY_URL} target="_blank" rel="noopener noreferrer">V0.2 code · GPL-3.0-only</a>
       </div>
       <div className="liquid-footer-legal" role="group" aria-label={t("Terms and licensing references")}>
         <span>Early-access programme</span>
@@ -141,7 +142,7 @@ function PortalHome() {
       <div className="liquid-hero-body">
         <h1>{t("Tracking the early signs of danger.")}</h1>
         <p>{t("AI for liquid-biopsy research, helping scientists investigate the molecular signals of cancer.")}</p>
-        <a className="liquid-text-link" href="#/explore">{t("Explore")} <LiquidWordmark /></a>
+        <a className="liquid-text-link" href={SOFTWARE_REPOSITORY_URL}>{t("Explore")} <LiquidWordmark /></a>
       </div>
     </section>
     <PortalNewsBlock />
@@ -178,7 +179,7 @@ function PortalStory() {
       <h2>{t("Intelligence in service of life.")}</h2>
       <p>{t("Inspired by that scientific tradition,")} <LiquidWordmark /> {t("brings AI into liquid-biopsy analysis, helping researchers connect data, evidence and the next meaningful question.")}</p>
       <p>{t("We work toward a future where earlier understanding opens more possibilities. Scientific judgment remains with the researcher; our role is to support it.")}</p>
-      <a className="liquid-text-link" href="#/explore">{t("Explore the research workspace")}</a>
+      <a className="liquid-text-link" href={SOFTWARE_REPOSITORY_URL}>{t("Explore the research workspace")}</a>
     </section>
   </main>;
 }

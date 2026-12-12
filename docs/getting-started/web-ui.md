@@ -25,7 +25,7 @@ attach data, review a plan, run a supported step, and inspect local results.
 - **Explore** (`/#/explore`) introduces the liquid-biopsy workspace with a research workflow and a demo that can be stopped or played.
 - **Our story** (`/#/story`) presents the scientific background and research ambition, with links to the University of Leicester's source material.
 - **Docs** provides installation, feature guides, usage instructions and illustrated workflow examples in English and Simplified Chinese.
-- **Try it** opens the [Installation](installation.md) page in your saved Docs language, where you can download the source. **Join the Waitlist** is for the separate early-access programme. The public website does not check for or launch a local workspace.
+- **Try it** opens the [Installation](installation.md) page in your saved Docs language. Its GitHub button takes you to the release repository, where the README explains how to download and install the software. **Join the Waitlist** is for the separate early-access programme. The public website does not check for or launch a local workspace.
 - The footer links to user guides, examples, the software source on GitHub and the [Terms of Use](../release-terms.md).
 
 ## Interface Language
@@ -423,7 +423,7 @@ When explicitly selected, a supported current-message tabular upload can receive
 - **探索**（`/#/explore`）通过科研工作流和可停止／播放的动态演示介绍液体活检工作台。
 - **我们的故事**（`/#/story`）介绍科学背景与科研愿景，并链接到莱斯特大学的相关资料。
 - **Docs** 提供英文和简体中文的安装教程、功能说明、使用指南与图文工作流示例。
-- **Try it** 按照已保存的 Docs 语言打开[安装页面](installation.md)，可在该页下载源码。**Join the Waitlist** 按钮用于另行申请早期试用。公开网站不会探测或启动本地工作台。
+- **Try it** 按照已保存的 Docs 语言打开[安装页面](installation.md)。该页的 GitHub 按钮会打开软件发布仓库，首页 README 提供下载和安装说明。**Join the Waitlist** 按钮用于另行申请早期试用。公开网站不会探测或启动本地工作台。
 - 页脚提供用户指南、示例、GitHub 软件源码和[使用条款](../release-terms.md)的链接。
 
 ## 界面语言

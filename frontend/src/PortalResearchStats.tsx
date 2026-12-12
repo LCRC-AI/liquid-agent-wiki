@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { portalText as t } from "./portalText";
+import { SOFTWARE_REPOSITORY_URL } from "./portalLinks";
 import references from "./generated/researchReferences.json";
 import "./portal-research-stats.css";
 
@@ -79,7 +80,7 @@ export function PortalResearchStats() {
     <div className="liquid-research-stats-copy">
       <h2 id="liquid-research-stats-title">{t("Research, brought together.")}</h2>
       <p>{t("Bringing established liquid-biopsy methods together with the expertise of researchers at Leicester Cancer Research Centre.")}</p>
-      <a className="liquid-text-link" href="#/explore">{t("Learn more")}</a>
+      <a className="liquid-text-link" href={SOFTWARE_REPOSITORY_URL}>{t("Learn more")}</a>
     </div>
     <dl ref={metrics} className="liquid-research-stats-grid">
       {researchMetrics.map(metric => <div className="liquid-research-stat" key={metric.label}>

@@ -8,8 +8,6 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
 SOFTWARE_URL = "https://github.com/LCRC-AI/liquid-agent-release"
-CODE_LICENSE = SOFTWARE_URL + "/blob/main/LICENSE"
-SOURCE_ZIP = SOFTWARE_URL + "/archive/refs/heads/main.zip"
 WAITLIST_URL = "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=as2-rtQxAUuVzoJ0r-hT2crr7c84XABNtm_gHP1xL7VUN0owN1JPSFlaRzlCWVlCME1IMTNKWFlENC4u"
 
 
@@ -52,9 +50,11 @@ def check(root: Path):
         parser = Links()
         parser.feed(file.read_text(encoding="utf-8"))
         if relative in ("docs/en/getting-started/installation/index.html", "docs/zh/getting-started/installation/index.html"):
-            links = {anchor["href"] for anchor in parser.anchors}
-            if not {SOFTWARE_URL, SOURCE_ZIP, CODE_LICENSE}.issubset(links):
-                errors.append(f"{relative}: missing the software repository, source ZIP or code license")
+            label = "Open the GitHub repository" if relative.startswith("docs/en/") else "打开 GitHub 仓库"
+            buttons = [anchor["href"] for anchor in parser.anchors
+                       if "md-button--primary" in anchor["class"] and anchor["text"].strip() == label]
+            if buttons != [SOFTWARE_URL]:
+                errors.append(f"{relative}: expected one {label} button pointing to {SOFTWARE_URL}")
             waitlist = [anchor for anchor in parser.anchors if anchor["text"].strip() == "Join the Waitlist"]
             if (len(waitlist) != 1 or "md-button--primary" not in waitlist[0]["class"]
                     or waitlist[0]["href"] != WAITLIST_URL):
@@ -88,6 +88,12 @@ def check(root: Path):
                 errors.append(f"{relative}: missing {ref}")
         if relative.startswith(("docs/en/", "docs/zh/")) and file.name == "index.html":
             docs += 1
+            for anchor in parser.anchors:
+                href = anchor["href"]
+                target = urlsplit(href)
+                if (target.hostname == "github.com" and target.path.lower().startswith("/lcrc-ai/liquid-agent")
+                        and href != SOFTWARE_URL):
+                    errors.append(f"{relative}: {href} should link to the software repository homepage")
             sources = [a["href"] for a in parser.anchors if "md-source" in a["class"]]
             if sources != [SOFTWARE_URL, SOFTWARE_URL]:
                 errors.append(f"{relative}: header and mobile GitHub statistics must use {SOFTWARE_URL}, got {sources}")
@@ -106,10 +112,8 @@ def check(root: Path):
         raise SystemExit("Built Try it actions must open installation documentation without a launch/probe query.")
     if "release-terms/" not in portal_javascript or "Terms of Use" not in portal_javascript:
         raise SystemExit("Built portal footer must link to the Terms of Use page.")
-    if CODE_LICENSE not in portal_javascript:
-        raise SystemExit("Built portal must link to the software license.")
-    if SOURCE_ZIP not in portal_javascript:
-        raise SystemExit("Built announcement must link to the public source ZIP.")
+    if SOFTWARE_URL not in portal_javascript or SOFTWARE_URL + "/" in portal_javascript:
+        raise SystemExit("Portal links to the software repository must point to its homepage.")
     public_text = {".html", ".js", ".css", ".json", ".txt", ".xml"}
     if any("huggingface.co/datasets/LCRC-AI/liquid-agent" in path.read_text(encoding="utf-8", errors="ignore")
            for path in root.rglob("*") if path.is_file() and path.suffix in public_text):

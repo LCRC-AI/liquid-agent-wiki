@@ -12,11 +12,11 @@ your question in ordinary language; the agent uses professional skills and local
 tools to help carry it out. You can review a plan, change direction or stop a run.
 There is no mandatory one-click pipeline.
 
-For your first session, follow the installation guide for your computer. It takes you from the source download to a working browser window. Choose a model when you are ready to begin a conversation.
+For your first session, follow the release README to download the source and open the workbench. Choose a model when you are ready to begin a conversation.
 
 ## Start Here
 
-1. [Download and install](getting-started/installation.md): extract the ZIP and run the guided setup for macOS, Windows or Linux.
+1. [Get LIQUID-Agent on GitHub](https://github.com/LCRC-AI/liquid-agent-release) and follow **Quick Install** in the README for macOS, Windows or Linux.
 2. [Your first analysis](getting-started/quickstart.md): open the Web application,
    configure GPT, attach data, review a plan, and inspect a report.
 3. [Explore illustrated use cases](getting-started/tested-workflows.md): short
@@ -24,7 +24,7 @@ For your first session, follow the installation guide for your computer. It take
 
 ## Source and license
 
-From V0.2, the project's own code is available under [GNU GPL version 3 only](https://github.com/LCRC-AI/liquid-agent-release/blob/main/LICENSE). See the [source repository](https://github.com/LCRC-AI/liquid-agent-release) and [third-party notices](https://github.com/LCRC-AI/liquid-agent-release/blob/main/THIRD_PARTY.md).
+From V0.2, the project's own code uses GNU GPL version 3 only. The [source repository](https://github.com/LCRC-AI/liquid-agent-release) includes the license in `LICENSE` and the third-party notices in `THIRD_PARTY.md`.
 
 ## Choose your documentation
 
@@ -97,17 +97,17 @@ Use the [configured-method guide](guides/upgraded-methods.md), [exact contracts]
 
 Liquid Agent 帮助您检查液体活检数据、选择合适的分析，并查看在本地生成的图形、表格和报告。您用自然语言描述问题，智能体借助专业技能和本地工具协助完成。您可以审阅计划、改变方向或停止任务；系统不强制执行一键式固定流程。
 
-第一次使用时，先按照对应系统的步骤下载源码、打开安装文件。看到浏览器中的工作台后，再选择模型开始对话。
+第一次使用时，先按照发布仓库首页 README 中的说明下载源码并打开工作台。看到浏览器中的工作台后，再选择模型开始对话。
 
 ## 从这里开始
 
-1. [下载与安装](getting-started/installation.md)：解压 ZIP，按照 macOS、Windows 或 Linux 的引导完成安装。
+1. [在 GitHub 上获取 LIQUID-Agent](https://github.com/LCRC-AI/liquid-agent-release)，按照 README 的**快速安装**一节完成 macOS、Windows 或 Linux 的安装。
 2. [第一次分析](getting-started/quickstart.md)：打开 Web 应用、配置 GPT、添加数据、审阅计划、查看报告。
 3. [图文使用案例](getting-started/tested-workflows.md)：包含短任务和递进分析，以及截图和本地生成的结果图。
 
 ## 源码与许可证
 
-自 V0.2 起，项目自有代码采用 [GNU GPL 第 3 版](https://github.com/LCRC-AI/liquid-agent-release/blob/main/LICENSE)。详见[源码仓库](https://github.com/LCRC-AI/liquid-agent-release)和[第三方声明](https://github.com/LCRC-AI/liquid-agent-release/blob/main/THIRD_PARTY.md)。
+自 V0.2 起，项目自有代码采用 GNU GPL 第 3 版（仅此版本）。[源码仓库](https://github.com/LCRC-AI/liquid-agent-release)的 `LICENSE` 包含许可证全文，`THIRD_PARTY.md` 列出第三方声明。
 
 ## 选择对应版本的文档
 
